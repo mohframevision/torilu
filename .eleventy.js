@@ -98,6 +98,19 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("cardFacts", (d) => require("./eleventy-app-data.js").cardFacts(d));
   // صفحة من مجموعة برابطها (العربي مكتوب أحياناً بلا ترميز) — الإنجليزية تقرا شارات صفحتها العربية منها
   eleventyConfig.addFilter("pageByUrl", (pages, url) => url && (pages || []).find((p) => decodeURI(p.url) === decodeURI(url)));
+  // «تجارب» للرئيسية، الأحدث زيارةً أولاً (src/experiences)
+  eleventyConfig.addCollection("experiences", (api) =>
+    api.getFilteredByGlob("src/experiences/*.md").sort((a, b) => new Date(b.data.visitDate) - new Date(a.data.visitDate))
+  );
+  // تاريخ الزيارة مقروءاً بلغة الصفحة
+  eleventyConfig.addFilter("visitDate", (d, lang) =>
+    new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ar-BH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d))
+  );
+  // مكان من «تجارب» برابطه "قسم/اسم-الملف" (مثل places/karbabad-beach) — src/experiences
+  eleventyConfig.addFilter("placeRef", (collections, ref) => {
+    const [sec, slug] = String(ref || "").split("/");
+    return ((collections && collections[sec]) || []).find((p) => p.fileSlug === slug);
+  });
   // أول رابط خرائط قوقل داخل نص الصفحة — الصفحات الإنجليزية ما فيها links.maps بالبيانات
   eleventyConfig.addFilter("mapsUrl", (html) => (String(html).match(/https:\/\/(?:maps\.app\.goo\.gl|(?:www\.)?google\.com\/maps)[^"'\s<>)]*/) || [])[0]);
   /* تاريخ بصيغة YYYY-MM-DD. لازم فلتر: YAML يحوّل `2026-08-20` لكائن Date،

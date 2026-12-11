@@ -1,0 +1,51 @@
+{% from "icon.njk" import icon %}
+{# الرئيسية: «تجارب» فقط — أماكن زارها إنسان فعلاً (src/experiences). الدليل الكامل في /directory.html #}
+{% set lang = lang or "ar" %}
+{% set t = i18n[lang] %}
+{% set isEn = lang == "en" %}
+{% set pre = "/en/" if isEn else "/" %}
+<div class="d-dateline"><span>{{ t.exp_tagline }}</span><span>{{ t.home_tagline }}</span></div>
+<section class="d-hero exp-hero">
+  <div class="d-hero-text">
+    <h1 class="d-hero-title">{{ t.exp_title }}</h1>
+    <p class="d-hero-sub">{{ t.exp_sub }}</p>
+    <form class="search-box home-search" role="search" action="{{ (pre + 'search.html') | url }}">
+      <span class="search-box-icon">{{ icon("search", 20) }}</span>
+      <input type="search" name="q" placeholder="{{ t.search_placeholder }}" aria-label="{{ t.search_aria }}" autocomplete="off" enterkeyhint="search" />
+      <button type="submit" class="search-go">{{ t.search_submit }}</button>
+    </form>
+  </div>
+</section>
+
+{% if collections.experiences.length %}
+<section class="exp-list">
+  {% for e in collections.experiences %}
+  {% set d = e.data %}
+  {% set p = collections | placeRef(d.place) %}
+  {% set sec = (d.place or "").split("/")[0] %}
+  {% set name = ((p.data.title_en if isEn and p) or (p.data.title if p) or (d.title_en if isEn) or d.title) %}
+  {% if p and p.url %}{% set link = (pre + sec + "/" + ((p.data.slug_en or p.fileSlug) if isEn else p.fileSlug) + ".html") | url %}
+  {% else %}{% set link = (pre + "search.html?q=" + (name | urlencode)) | url %}{% endif %}
+  {% set quote = d.quote_en if (isEn and d.quote_en) else d.quote %}
+  <article class="exp-card">
+    {% if d.photos and d.photos.length %}
+    <img class="exp-photo" src="{{ d.photos[0] }}" sizes="(max-width: 720px) 100vw, 640px" alt="{{ name }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
+    {% endif %}
+    <div class="exp-body">
+      <h2 class="exp-place"><a href="{{ link }}">{{ name }}</a></h2>
+      {% if quote %}<blockquote class="exp-quote"{% if isEn and not d.quote_en %} lang="ar" dir="rtl"{% endif %}><p>{{ quote }}</p></blockquote>{% endif %}
+      <p class="exp-meta">{{ t.exp_visit | replace("{name}", (d.author_en if isEn and d.author_en else d.author)) }} · <time datetime="{{ d.visitDate | isoDate }}">{{ d.visitDate | visitDate(lang) }}</time>
+      {% if d.photoCredit and d.photos and d.photos.length %} · <span class="photo-credit" dir="ltr">📷 {{ d.photoCredit }} · <a href="https://creativecommons.org/licenses/by/4.0/{{ '' if isEn else 'deed.ar' }}" target="_blank" rel="noopener license">CC BY 4.0</a></span>{% endif %}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<p class="exp-empty">{{ t.exp_empty }}</p>
+{% endif %}
+
+<section class="d-pick exp-directory">
+  <h2>{{ t.exp_directory }}</h2>
+  <p>{{ t.exp_directory_desc }}</p>
+  <a class="btn d-pick-btn" href="{{ (pre + 'directory.html') | url }}">{{ t.nav_directory }}</a>
+</section>
