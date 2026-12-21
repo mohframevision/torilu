@@ -35,6 +35,14 @@
     </div>
     <img src="{{ app.img[lang] | url }}" alt="{{ a.alt }}" width="1440" height="900" loading="lazy" decoding="async" />
   </article>
+  {% if app.video %}
+  <a class="p100-video" data-yt="{{ app.video.yt }}" href="https://www.youtube.com/watch?v={{ app.video.yt }}" target="_blank" rel="noopener noreferrer" aria-label="{{ p.videoLabel }}">
+    <img src="{{ app.video.poster | url }}" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    <span class="p100-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+    <span class="p100-video-cap">{{ p.videoCap }}</span>
+  </a>
+  <script src="{{ '/js/p100-video.js' | url }}" defer></script>
+  {% endif %}
   {% if a.made %}
   <div class="p100-more">
     <details><summary>{{ p.madeTitle }}</summary><ul>{% for n in a.made %}<li>{{ n }}</li>{% endfor %}</ul></details>

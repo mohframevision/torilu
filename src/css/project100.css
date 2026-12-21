@@ -120,6 +120,57 @@
   font-size: 0.9rem;
   line-height: 1.8;
 }
+.p100-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0b0e17;
+  box-shadow: var(--shadow-card-hover);
+}
+.p100-video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p100-play {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-fill);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s var(--ease);
+}
+.p100-video:hover .p100-play {
+  transform: scale(1.06);
+}
+.p100-video:active .p100-play {
+  transform: scale(0.96);
+}
+.p100-video:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.p100-video-cap {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  padding: var(--space-4) var(--space-5);
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(rgba(11, 14, 23, 0.75), rgba(11, 14, 23, 0));
+}
 .p100-more {
   margin-top: var(--space-6);
   border-top: 1px solid var(--color-border);
