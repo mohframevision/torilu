@@ -5,6 +5,7 @@ const apps = [
     download: "https://github.com/mohframevision/kashkool/releases/download/v1.0.0/Kashkool.zip",
     code: "https://github.com/mohframevision/kashkool",
     issues: "https://github.com/mohframevision/kashkool/issues",
+    video: { src: "/assets/project100/kashkool-intro.mp4", poster: "/assets/project100/kashkool-intro.webp" },
     img: { ar: "/assets/project100/kashkool-ar.webp", en: "/assets/project100/kashkool-en.webp" },
     ar: {
       name: "كشكول",
@@ -131,6 +132,7 @@ module.exports = {
     nextTitle: "ما التطبيق القادم؟",
     next: "لم نختره بعد. التصويت سيكون على حساب توريلو في إنستقرام.",
     dl: "تنزيل لويندوز",
+    videoLabel: "فيديو تعريفي بكشكول، مدته 70 ثانية، بتعليق إنجليزي وترجمة عربية",
     codeBtn: "الكود على GitHub",
     madeTitle: "كيف صُنع",
     knownTitle: "الأخطاء والنواقص المعروفة",
@@ -164,6 +166,7 @@ module.exports = {
     nextTitle: "Which app is next?",
     next: "Not chosen yet. The vote will be on Torilu's Instagram account.",
     dl: "Download for Windows",
+    videoLabel: "A 70-second introduction to Kashkool, narrated in English with Arabic captions",
     codeBtn: "The code on GitHub",
     madeTitle: "How it was made",
     knownTitle: "Known mistakes and gaps",

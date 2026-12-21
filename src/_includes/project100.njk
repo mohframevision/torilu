@@ -35,6 +35,7 @@
     </div>
     <img src="{{ app.img[lang] | url }}" alt="{{ a.alt }}" width="1440" height="900" loading="lazy" decoding="async" />
   </article>
+  {% if app.video %}<video class="p100-video" controls preload="none" playsinline width="1280" height="720" poster="{{ app.video.poster | url }}" aria-label="{{ p.videoLabel }}"><source src="{{ app.video.src | url }}" type="video/mp4" /></video>{% endif %}
   {% if a.made %}
   <div class="p100-more">
     <details><summary>{{ p.madeTitle }}</summary><ul>{% for n in a.made %}<li>{{ n }}</li>{% endfor %}</ul></details>
