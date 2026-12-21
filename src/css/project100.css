@@ -120,14 +120,6 @@
   font-size: 0.9rem;
   line-height: 1.8;
 }
-.p100-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: var(--space-6);
-  border-radius: var(--radius-md);
-  background: #0b0e17;
-}
 .p100-more {
   margin-top: var(--space-6);
   border-top: 1px solid var(--color-border);
