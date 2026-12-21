@@ -52,6 +52,7 @@ exports.render = function (data) {
     ["about.html", "en/about.html"],
     ["contact.html", "en/contact.html"],
     ["community-delivery.html", "en/community-delivery.html"],
+    ["100.html", "en/100.html"],
     ["privacy-policy.html", "en/privacy-policy.html"],
     ["terms.html", "en/terms.html"],
     ...EN_SECTION_SLUGS.map((slug) => [`${slug}.html`, `en/${slug}.html`]),

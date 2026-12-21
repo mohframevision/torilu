@@ -1,0 +1,63 @@
+{% set lang = lang or "ar" %}
+{% set p = project100[lang] %}
+<section class="p100-hero">
+  <div>
+    <p class="p100-kicker">{{ p.kicker }}</p>
+    <h1>{{ p.title }}</h1>
+    <p class="p100-sub">{{ p.sub }}</p>
+    <p class="p100-promise">{{ p.promise }}</p>
+  </div>
+  <figure class="p100-moon">
+    <svg viewBox="-100 -100 200 200" role="img" aria-label="{{ p.moon }}">
+      {% for d in project100.dots %}<circle{% if d.state %} class="{{ d.state }}"{% endif %} cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}"/>{% endfor %}
+    </svg>
+    <figcaption>{{ p.moonNote }}</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="d-head"><h2>{{ p.appsTitle }}</h2></div>
+  {% for app in project100.apps %}
+  {% set a = app[lang] %}
+  <article class="p100-app">
+    <div class="p100-app-text">
+      <p class="p100-meta"><b>{{ "00" if loop.index < 10 else "0" }}{{ loop.index }}</b><span>{{ a.status }}</span><span>{{ a.platform }}</span>{% if a.version %}<span>{{ a.version }}</span>{% endif %}</p>
+      <h3>{{ a.name }}</h3>
+      <p>{{ a.desc }}</p>
+      <ul>{% for point in a.points %}<li>{{ point }}</li>{% endfor %}</ul>
+      {% if app.download %}
+      <p class="p100-get">
+        <a class="btn" href="{{ app.download }}" rel="noopener noreferrer">{{ p.dl }}</a>
+        <a class="btn secondary" href="{{ app.code }}" target="_blank" rel="noopener noreferrer">{{ p.codeBtn }}</a>
+      </p>
+      <ul class="p100-notes">{% for n in a.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <img src="{{ app.img[lang] | url }}" alt="{{ a.alt }}" width="1440" height="900" loading="lazy" decoding="async" />
+  </article>
+  {% if a.made %}
+  <div class="p100-more">
+    <details><summary>{{ p.madeTitle }}</summary><ul>{% for n in a.made %}<li>{{ n }}</li>{% endfor %}</ul></details>
+    <details id="known"><summary>{{ p.knownTitle }}</summary><ul>{% for n in a.known %}<li>{{ n }}</li>{% endfor %}</ul>
+      <p>{{ p.report[0] }} <a href="{{ app.issues }}" target="_blank" rel="noopener noreferrer">{{ p.report[1] }}</a> {{ p.report[2] }} <a href="{{ project100.instagram }}" target="_blank" rel="noopener noreferrer">{{ p.report[3] }}</a>.</p></details>
+    <details><summary>{{ p.leavesTitle }}</summary><p>{{ p.leavesIntro }}</p><ul>{% for n in a.leaves %}<li>{{ n }}</li>{% endfor %}</ul></details>
+  </div>
+  {% endif %}
+  {% endfor %}
+</section>
+
+<section>
+  <div class="d-head"><h2>{{ p.howTitle }}</h2></div>
+  <ol class="p100-how">{% for s in p.how %}<li><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></li>{% endfor %}</ol>
+</section>
+
+<section>
+  <div class="d-head"><h2>{{ p.openTitle }}</h2></div>
+  <dl class="p100-open">{% for s in p.open %}<div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>{% endfor %}</dl>
+</section>
+
+<section class="p100-next">
+  <h2>{{ p.nextTitle }}</h2>
+  <p>{{ p.next }}</p>
+  <a class="btn" href="{{ project100.instagram }}" target="_blank" rel="noopener noreferrer">{{ p.nextBtn }}</a>
+</section>
