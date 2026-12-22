@@ -15,6 +15,7 @@ langSwitchUrl: "/en/search.html"
     <input type="search" name="q" id="searchInput" placeholder="{{ i18n.ar.search_placeholder }}" aria-label="{{ i18n.ar.search_aria }}" autocomplete="off" enterkeyhint="search" />
     <button type="button" class="search-mic" id="searchMic" hidden aria-label="{{ i18n.ar.search_mic }}" title="{{ i18n.ar.search_mic }}">{{ icon("mic", 20) }}</button>
   </form>
+  <noscript><p>البحث يحتاج تشغيل JavaScript في متصفحك. يمكنك تصفّح <a href="{{ '/restaurants.html' | url }}">المطاعم</a> وبقية الأقسام بدونه.</p></noscript>
   <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 
   <div id="searchEmpty">

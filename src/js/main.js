@@ -1376,8 +1376,24 @@ function renderSection(section, typeFilter) {
     });
   }
 
+  // الفلاتر ونص البحث تُحفظ لهذا التبويب، وتعود مع زر الرجوع فقط (الدخول الجديد يبدأ نظيفاً)
+  const stateKey = "filters:" + location.pathname;
+  function restoreFilters() {
+    if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return ssSet(stateKey, "");
+    let saved = null;
+    try {
+      saved = JSON.parse(ssGet(stateKey) || "null");
+    } catch {
+      /* قيمة تالفة: نبدأ بلا فلاتر */
+    }
+    if (!saved) return;
+    for (const tag of saved.tags) if (allTags.has(tag)) active[tagKind(tag)] = tag;
+    if (searchInput) searchInput.value = saved.q;
+  }
+
   function renderGrid(announce = true) {
     const query = (searchInput?.value || "").trim();
+    if (announce !== false) ssSet(stateKey, JSON.stringify({ tags: Object.values(active), q: query }));
 
     // الاسم والوصف والتصنيفات باللغتين (رابط مشاركة إنجليزي ?q= يشتغل بالصفحة العربية)
     const relevance = new Map();
@@ -1499,12 +1515,14 @@ function renderSection(section, typeFilter) {
     });
   }
 
+  restoreFilters();
   renderFilters();
+  updateActiveChip();
   // أول عرض: بطاقات الخادم تبقى كما هي. الشبكة تُرسم من جديد فقط لو اختلفت عمّا يعرضه renderGrid
   // (بحث ?q= مشترك، أو ترتيب/عناصر غير متطابقة) — والبطاقات المتبنّاة لا يُعاد بناؤها حتى عندها
   const order = [...items].sort((a, b) => pinRank(b) - pinRank(a));
   const kids = grid.children;
-  if (searchInput?.value.trim() || kids.length !== order.length || order.some((item, i) => cardCache.get(item) !== kids[i]))
+  if (searchInput?.value.trim() || Object.keys(active).length || kids.length !== order.length || order.some((item, i) => cardCache.get(item) !== kids[i]))
     renderGrid(false);
   restoreTappedCard();
   // دخول البطاقات (sheetIn) للعرض الأول فقط: إعادة الرسم بالبحث والفلترة تظهر فوراً.

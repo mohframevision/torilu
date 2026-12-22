@@ -21,6 +21,14 @@ None. The site has no sign-in, runs no server of its own, uses no tracking or vi
 
 When you send a message from the [contact page]({{ '/en/contact.html' | url }}), your name, email and message pass through the Web3Forms service to reach our inbox. We use them only to reply to you and never share them.
 
+## The Kashkool app
+
+Kashkool is a separate Windows program that you download from the [Project 100 page]({{ '/en/100.html' | url }}). It sends nothing you write, and uses the internet in three cases only:
+
+- Once a day at most it asks torilu.com for the number of the newest version. Turn it off in Settings: “Tell me about new versions”.
+- Adding a map sends the place's name to OpenStreetMap, and asks torilu.com for the address of the map service.
+- Adding a link visits that site once, to get its title and picture.
+
 ## What is stored in your browser
 
 Your preferences, such as theme, favorites, recent searches and site sounds on/off, are stored only in your browser storage and are never sent anywhere. Your browser also keeps a copy of the pages you visited so they open offline. You can delete them at any time by clearing this site's data in your browser settings.
@@ -35,11 +43,11 @@ When you tap the microphone yourself, your browser turns your speech into text u
 
 ## Embedded video
 
-Some pages include a YouTube video in its privacy-enhanced mode (youtube-nocookie.com). It loads when you scroll to it, and in this mode YouTube does not store information about your viewing unless you play the video.
+Some pages include a YouTube video in its privacy-enhanced mode (youtube-nocookie.com). It loads when you scroll to it or press its play button, and in this mode YouTube does not store information about your viewing unless you play the video.
 
 ## External links
 
-The site contains links to external sites (restaurants, stores, maps, social media accounts). We're not responsible for the privacy policies or content on those sites. Some of these links (such as the Casa Souq link) are affiliate links: we may earn a small commission if you purchase through them, at no extra cost to you, and this is also noted next to the link itself.
+The site contains links to external sites (restaurants, stores, maps, social media accounts). We're not responsible for the privacy policies or content on those sites. Some of these links (such as the Cazasouq link) are affiliate links: we may earn a small commission if you purchase through them, at no extra cost to you, and this is also noted next to the link itself.
 
 ## Your data rights
 

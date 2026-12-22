@@ -16,6 +16,7 @@ langSwitchUrl: "/map.html"
     <h1>Places Map</h1>
     <p>Drag the map, pinch to zoom, and tap an area to see its places.</p>
   </header>
+  <noscript><p>The map needs JavaScript turned on in your browser. You can browse <a href="{{ '/en/restaurants.html' | url }}">restaurants</a> and the other sections without it.</p></noscript>
   <div class="mp-stage" id="mpStage" role="group" aria-label="Pop-up map of Bahrain. The left and right arrow keys turn it, and the + and − keys zoom.">
     <svg class="mp-defs" width="0" height="0" aria-hidden="true"><defs><path id="mpLand" vector-effect="non-scaling-stroke" d="{{ m.d }}" /></defs></svg>
     <div class="mp-sheet mp-flat" id="mpSheet" style="aspect-ratio: {{ m.w }} / {{ m.h }}">

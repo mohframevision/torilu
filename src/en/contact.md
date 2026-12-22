@@ -54,4 +54,6 @@ langSwitchUrl: "/contact.html"
   </button>
 </form>
 
+<p class="contact-direct">Your message passes through the Web3Forms service to reach our inbox. Details are in the <a href="{{ '/en/privacy-policy.html' | url }}">privacy policy</a>.</p>
+
 <p class="contact-direct">Or email us directly: <a href="mailto:torilu.official@gmail.com">torilu.official@gmail.com</a></p>

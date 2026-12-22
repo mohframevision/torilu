@@ -1,0 +1,8 @@
+{# روابط صفحات المناطق وأنواع الأكل (restaurantPages): تحت القائمة، ليصل إليها الزائر وقوقل. تقرأ lang من الصفحة وcurrent (slug الصفحة الحالية) #}
+{% set isEn = lang == "en" %}
+<nav class="more-pages" aria-label="{{ 'Restaurants by area and food' if isEn else 'المطاعم حسب المنطقة ونوع الأكل' }}">
+{% for g in [{ area: true, h: "Restaurants by area" if isEn else "مطاعم حسب المنطقة" }, { area: false, h: "By type of food" if isEn else "حسب نوع الأكل" }] %}
+  <h2>{{ g.h }}</h2>
+  <div class="chip-row">{% for p in restaurantPages %}{% if p.isArea == g.area and p.slug != current %}<a class="filter-chip" href="{{ (('/en' if isEn else '') + '/restaurants/' + p.slug + '.html') | url }}">{{ tags_en[p.tag] if isEn else p.tag }}</a>{% endif %}{% endfor %}</div>
+{% endfor %}
+</nav>

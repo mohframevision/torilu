@@ -18,7 +18,8 @@ const PHOTO_COPYRIGHT = "Copyright Mohamed - CC BY 4.0 (https://creativecommons.
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 // نسخ webp مصغّرة بجانب كل صورة مرفوعة (الأصل يبقى كما هو للتطبيق والمشاركة والتكبير):
 // <اسم>-480w.webp و<اسم>-960w.webp. main.js يبني نفس الأسماء لبطاقاته، فلا تغيّرها وحدها
-const VARIANT_WIDTHS = [480, 960];
+const VARIANT_WIDTHS = [480, 960, 1280];
+const CARD_MAX_WIDTH = 960; // نسخة 1280 للصور العريضة وحدها: جوال عالي الدقة كان يقفز من 960 إلى الأصل (3 أضعاف الحجم)
 const SRC_UPLOADS_DIR = path.join(__dirname, "..", "src", "assets", "uploads");
 const variantPath = (file, w) => file.replace(/\.[^./\\]+$/, `-${w}w.webp`);
 // نسخة مولَّدة = اسمها بهذا الشكل وليس لها أصل بـsrc/ (صورة مرفوعة اسمها x-1200w.webp تبقى صورة عادية)
@@ -53,9 +54,10 @@ function uploadSrcset(src, withOriginal) {
   if (!src.startsWith("/assets/uploads/") || /[\s,%]/.test(src)) return "";
   const file = path.join(SITE_DIR, src);
   if (isVariant(file) || !VARIANT_WIDTHS.every((w) => fs.existsSync(variantPath(file, w)))) return "";
-  const set = VARIANT_WIDTHS.map((w) => `${variantPath(src, w)} ${w}w`);
   const d = imgDimsCache.get(src);
-  if (withOriginal && d && d.width > VARIANT_WIDTHS[VARIANT_WIDTHS.length - 1]) set.push(`${src} ${d.width}w`);
+  const wide = withOriginal && d;
+  const set = VARIANT_WIDTHS.filter((w) => w <= CARD_MAX_WIDTH || (wide && w < d.width)).map((w) => `${variantPath(src, w)} ${w}w`);
+  if (wide && d.width > CARD_MAX_WIDTH) set.push(`${src} ${d.width}w`);
   return set.join(", ");
 }
 

@@ -30,6 +30,7 @@ module.exports = {
     // صيغ العدد لـcountText() في main.js: واحد|اثنان|3-10|11+|غير ذلك
     search_count: "نتيجة واحدة|نتيجتان|نتائج|نتيجةً|نتيجة",
     search_none_title: "لم نجد نتائج لـ «{q}»",
+    search_similar: "لا يوجد تطابق كامل، وهذه نتائج قريبة",
     search_none_tip: "جرّب كلمة أقصر أو تهجئة أخرى، أو دع توريلو يختار لك.",
     search_mic: "ابحث بصوتك",
     search_listening: "أستمع إليك… تكلّم الآن",
@@ -227,6 +228,7 @@ module.exports = {
     search_sort_cheap: "↕ Cheapest first",
     search_count: "result|results",
     search_none_title: "No results for “{q}”",
+    search_similar: "no exact match, these are similar",
     search_none_tip: "Try a shorter word or another spelling, or let Torilu pick for you.",
     search_mic: "Search by voice",
     search_listening: "Listening… speak now",

@@ -53,4 +53,6 @@ langSwitchUrl: "/en/contact.html"
   </button>
 </form>
 
+<p class="contact-direct">تمرّ رسالتك عبر خدمة Web3Forms لتصل إلى بريدنا. التفاصيل في <a href="{{ '/privacy-policy.html' | url }}">سياسة الخصوصية</a>.</p>
+
 <p class="contact-direct">أو راسلنا مباشرة: <a href="mailto:torilu.official@gmail.com">torilu.official@gmail.com</a></p>

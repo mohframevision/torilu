@@ -15,6 +15,7 @@ langSwitchUrl: "/en/map.html"
     <h1>خريطة الأماكن</h1>
     <p>اسحب الخريطة وقرّبها بإصبعين، واضغط منطقة لترى أماكنها.</p>
   </header>
+  <noscript><p>الخريطة تحتاج تشغيل JavaScript في متصفحك. يمكنك تصفّح <a href="{{ '/restaurants.html' | url }}">المطاعم</a> وبقية الأقسام بدونه.</p></noscript>
   <div class="mp-stage" id="mpStage" role="group" aria-label="خريطة البحرين المجسّمة. السهمان الأيمن والأيسر يدوّرانها، وزرّا + و − يقرّبانها.">
     <svg class="mp-defs" width="0" height="0" aria-hidden="true"><defs><path id="mpLand" vector-effect="non-scaling-stroke" d="{{ m.d }}" /></defs></svg>
     <div class="mp-sheet mp-flat" id="mpSheet" style="aspect-ratio: {{ m.w }} / {{ m.h }}">

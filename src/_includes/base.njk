@@ -53,6 +53,13 @@
   {% if tmi and tmi.length %}{% set bits = (bits.push(("Menu with Prices" if en else "المنيو والأسعار") if (tmi | selectattr("price") | length) else ("Menu" if en else "المنيو")), bits) %}{% endif %}
   {% if (imageCredit or td.imageCredit) == "© Mohamed" %}{% set bits = (bits.push("Real Photos" if en else "صور حقيقية"), bits) %}{% endif %}
   {% if en and bits.length > 1 %}{% set what = bits.slice(0, -1).join(", ") + " & " + bits[bits.length - 1] %}{% else %}{% set what = bits.join(" و") %}{% endif %}
+  {#- وصف المكان القصير («مأكولات لبنانية بمنطقة سند.») يُكمَّل لنتيجة قوقل من بيانات الصفحة نفسها فقط -#}
+  {% set hrs = (hours_en or td.hours_en) if en else hours %}
+  {% if metaDescription and metaDescription.length < 70 %}
+  {% if hrs %}{% set metaDescription = metaDescription + (" Hours: " if en else " الساعات: ") + hrs + "." %}{% endif %}
+  {% if tmi and tmi.length %}{% set metaDescription = (metaDescription + (" Menu items listed: " if en else " عدد أصناف المنيو: ") + tmi.length + ".") %}{% endif %}
+  {% set metaDescription = metaDescription | truncate(150, false, "…") %}
+  {% endif %}
   {% set docTitle = title + ((": " + what) if what else "") + (" | Torilu" if en else " | توريلو") %}
   {% endif %}
   <title>{{ docTitle }}</title>

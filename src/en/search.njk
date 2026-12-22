@@ -16,6 +16,7 @@ langSwitchUrl: "/search.html"
     <input type="search" name="q" id="searchInput" placeholder="{{ i18n.en.search_placeholder }}" aria-label="{{ i18n.en.search_aria }}" autocomplete="off" enterkeyhint="search" />
     <button type="button" class="search-mic" id="searchMic" hidden aria-label="{{ i18n.en.search_mic }}" title="{{ i18n.en.search_mic }}">{{ icon("mic", 20) }}</button>
   </form>
+  <noscript><p>Search needs JavaScript turned on in your browser. You can browse <a href="{{ '/en/restaurants.html' | url }}">restaurants</a> and the other sections without it.</p></noscript>
   <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 
   <div id="searchEmpty">

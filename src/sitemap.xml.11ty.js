@@ -5,11 +5,37 @@ exports.data = {
 
 const SITE_URL = "https://torilu.com";
 
+/*
+  آخر تعديل لكل ملف محتوى من سجل git (لا تاريخ البناء: قوقل يتجاهل lastmod لو كان كل مرة «اليوم»).
+  نسخة git ناقصة التاريخ (shallow) تعطي تواريخ خاطئة، فنكتب الخريطة بلا تواريخ عندها.
+*/
+const { execFileSync } = require("child_process");
+const git = (...args) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { encoding: "utf8", maxBuffer: 1 << 28 });
+function lastEdits() {
+  const dates = new Map();
+  try {
+    if (git("rev-parse", "--is-shallow-repository").trim() !== "false") return dates;
+    let date = "";
+    for (const line of git("log", "--format=@%cs", "--name-only", "--", "src").split("\n")) {
+      if (line.startsWith("@")) date = line.slice(1);
+      else if (line && !dates.has(line)) dates.set(line, date);
+    }
+  } catch {
+    /* بلا git (نسخة مضغوطة من الموقع): خريطة بلا تواريخ */
+  }
+  return dates;
+}
+
 exports.render = function (data) {
   // كل قسم له تلقائياً نسخة إنجليزية (src/en/section.njk يولّدها بالـ pagination
   // نفسها اللي يستخدمها section.njk العربي) — فما فيه قائمة يدوية تحتاج تحديث
   // لما يُضاف قسم جديد من لوحة التحكم
   const EN_SECTION_SLUGS = data.sections.map((s) => s.slug);
+
+  const edits = lastEdits();
+  const editOf = (entry) => edits.get(entry.inputPath.replace(/^\.\//, "")) || "";
+  const newest = (entries) => (entries || []).map(editOf).sort().pop() || "";
+  const tagsOf = (e) => (e.data.categories || []).concat(e.data.categoriesCustom || []);
 
   // مسار عربي بلا امتداد .html <-> مساره الإنجليزي المقابل، لكل صفحة لها نسخة بلغتين فعلياً.
   // hasDetailPages (قسم كامل) أو hasDetailPage (عنصر واحد بقسم مختلط) — نفس
@@ -21,6 +47,7 @@ exports.render = function (data) {
       .map((entry) => [
         `${s.slug}/${entry.fileSlug}.html`,
         `en/${s.slug}/${entry.data.slug_en || entry.fileSlug}.html`,
+        editOf(entry),
       ])
   );
 
@@ -35,6 +62,13 @@ exports.render = function (data) {
   const carShopTypePairs = (data.carShopTypes || []).filter((t) => hasShops(t.label)).map((t) => [
     `car-shops/${t.slug}.html`,
     `en/car-shops/${t.slug}.html`,
+  ]);
+
+  // صفحات المناطق وأنواع الأكل (restaurant-page.njk)
+  const restaurantPagePairs = data.restaurantPages.map((p) => [
+    `restaurants/${p.slug}.html`,
+    `en/restaurants/${p.slug}.html`,
+    newest(data.collections.restaurants.filter((e) => tagsOf(e).includes(p.tag))),
   ]);
 
   const bilingualPairs = [
@@ -55,9 +89,10 @@ exports.render = function (data) {
     ["100.html", "en/100.html"],
     ["privacy-policy.html", "en/privacy-policy.html"],
     ["terms.html", "en/terms.html"],
-    ...EN_SECTION_SLUGS.map((slug) => [`${slug}.html`, `en/${slug}.html`]),
+    ...EN_SECTION_SLUGS.map((slug) => [`${slug}.html`, `en/${slug}.html`, newest(data.collections[slug])]),
     ...detailPagePairs,
     ...carShopTypePairs,
+    ...restaurantPagePairs,
   ];
 
   /*
@@ -76,18 +111,21 @@ exports.render = function (data) {
       .replace(/'/g, "&apos;");
   const safeUrl = (path) => xmlEscape(encodeURI(`${SITE_URL}/${path}`));
 
-  const bilingualItems = bilingualPairs.map(([ar, en]) => {
+  const bilingualItems = bilingualPairs.map(([ar, en, edited]) => {
+    const lastmod = edited ? `    <lastmod>${edited}</lastmod>\n` : "";
     const arUrl = safeUrl(ar);
     const enUrl = safeUrl(en);
     return (
       `  <url>\n` +
       `    <loc>${arUrl}</loc>\n` +
+      lastmod +
       `    <xhtml:link rel="alternate" hreflang="ar" href="${arUrl}" />\n` +
       `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />\n` +
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${arUrl}" />\n` +
       `  </url>\n` +
       `  <url>\n` +
       `    <loc>${enUrl}</loc>\n` +
+      lastmod +
       `    <xhtml:link rel="alternate" hreflang="ar" href="${arUrl}" />\n` +
       `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />\n` +
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${arUrl}" />\n` +

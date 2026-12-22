@@ -92,6 +92,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("carShopCount", (entries, label) =>
     (entries || []).filter((e) => (e.data.categories || []).concat(e.data.categoriesCustom || []).includes(label)).length
   );
+  // عناصر قسم تحمل تصنيفاً أو منطقة (صفحات restaurantPages)
+  eleventyConfig.addFilter("withTag", (entries, tag) =>
+    (entries || []).filter((e) => (e.data.categories || []).concat(e.data.categoriesCustom || []).includes(tag))
+  );
   // hours_en ← openingHoursSpecification لـJSON-LD (null لو النص غامض) — eleventy-opening-hours.js
   eleventyConfig.addFilter("openingHours", (text) => require("./eleventy-opening-hours.js").parseOpeningHours(text));
   eleventyConfig.addFilter("illusFor", (categories, section) => require("./src/_data/illus.js").illusFor(section, categories));

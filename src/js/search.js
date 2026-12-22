@@ -98,9 +98,10 @@
   }
   function scoreEntry(e, variants) {
     let best = 0;
+    // الوصف بلا تقريب إملائي: «حلاق» كانت تطابق «حلال» في وصف مطعم برجر
     variants.forEach((v, i) => {
       const weight = i === 0 ? 1 : 0.85; // المرادف أضعف شوي من الكلمة نفسها
-      const s = Math.max(fieldScore(e.title, v, i > 0) * 3, fieldScore(e.tags, v, i > 0) * 2, fieldScore(e.desc, v, i > 0)) * weight;
+      const s = Math.max(fieldScore(e.title, v, i > 0) * 3, fieldScore(e.tags, v, i > 0) * 2, fieldScore(e.desc, v, true)) * weight;
       if (s > best) best = s;
     });
     return best;
@@ -112,6 +113,15 @@
       .map((e) => ({ e, score: scoreEntry(e, variants) }))
       .filter((r) => r.score > 0)
       .sort((a, b) => b.score - a.score);
+  }
+
+  // هل توجد نتيجة فيها كل كلمات البحث (أو مرادفاتها)؟ لو لا («pizza hut») نقول للزائر إن النتائج قريبة لا مطابقة
+  function hasFullMatch(query, results) {
+    const words = norm(query).split(" ").filter(Boolean).map(expand);
+    return results.some(({ e }) => {
+      const text = `${e.title} ${e.tags} ${e.desc}`;
+      return words.every((vs) => vs.some((v) => v.split(" ").every((w) => text.includes(w))));
+    });
   }
 
   /* ===== العرض ===== */
@@ -204,6 +214,9 @@
     if (query) url.searchParams.set("q", query);
     else url.searchParams.delete("q");
     history.replaceState(null, "", url);
+    // زر اللغة يحمل البحث معه إلى الصفحة الأخرى
+    const langLink = document.querySelector(".lang-switch");
+    if (langLink) langLink.search = url.search;
     if (!query) {
       resultsBox.hidden = true;
       emptyBox.hidden = false;
@@ -215,7 +228,9 @@
     resultsBox.hidden = false;
     lastResults = search(query);
     if (tab !== "all" && !lastResults.some((r) => r.e.kind === tab)) tab = "all";
-    status.textContent = lastResults.length ? countText(lastResults.length, "search_count") : t("search_none_title").replace("{q}", query);
+    status.textContent = !lastResults.length
+      ? t("search_none_title").replace("{q}", query)
+      : countText(lastResults.length, "search_count") + (hasFullMatch(query, lastResults) ? "" : " · " + t("search_similar"));
     if (lastResults.length) renderResults(query);
     else renderNone(query);
   }

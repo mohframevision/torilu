@@ -111,9 +111,15 @@ class LinkButtons {
         }
     }
 
+    /** الأرقام محفوظة محلية (8 أرقام): بلا ‎+973 تتصل شريحة أجنبية برقم آخر. نفس قاعدة الموقع (item-card.njk). */
+    static String intlPhone(String phone) {
+        if (phone.startsWith("+")) return phone;
+        return (phone.startsWith("973") && phone.length() > 8 ? "+" : "+973") + phone;
+    }
+
     private static void dialPhone(Context context, String phone) {
         try {
-            context.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone)));
+            context.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + intlPhone(phone))));
         } catch (Exception ignored) {
         }
     }

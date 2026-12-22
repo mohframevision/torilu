@@ -1,0 +1,35 @@
+---
+pagination:
+  data: "restaurantPages"
+  size: 1
+  alias: "rp"
+layout: "base.njk"
+eleventyComputed:
+  permalink: "restaurants/{{ rp.slug }}.html"
+  title: "{{ rp.title | safe }} | توريلو"
+  description: "{{ rp.description | safe }}"
+  navActive: "restaurants"
+  section: "restaurants"
+  typeFilter: "{{ rp.tag | safe }}"
+  langSwitchUrl: "/en/restaurants/{{ rp.slug }}.html"
+---
+{% set t = i18n.ar %}
+{% import "item-card.njk" as cards %}
+<div class="breadcrumb"><a href="{{ '/index.html' | url }}">{{ t.nav_home }}</a> / <a href="{{ '/restaurants.html' | url }}">مطاعم البحرين</a> / {{ rp.title }}</div>
+<section class="page-header">
+  <h1>{{ rp.title }}</h1>
+  <p>{{ rp.description }}</p>
+</section>
+
+<input type="text" class="search-box" placeholder="ابحث في {{ rp.title }}…" aria-label="البحث في {{ rp.title }}" />
+<button type="button" class="near-me-btn" aria-pressed="false">{{ t.near_me }}</button>
+<div class="filters"></div>
+
+{# البطاقات مطبوعة هنا وقت البناء، وmain.js يتبنّاها ويفلترها بنفس التصنيف (typeFilter) #}
+<h2 class="sr-only">قائمة {{ rp.title }}</h2>
+<div class="card-grid">
+{%- for entry in collections.restaurants | withTag(rp.tag) %}
+{{ cards.card(entry, "restaurants", "ar", false, tags_en, i18n, tag_icons, loop.index0, true) }}
+{%- endfor %}
+</div>
+{% set current = rp.slug %}{% include "restaurant-links.njk" %}

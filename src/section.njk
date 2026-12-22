@@ -53,5 +53,6 @@ eleventyComputed:
 {{ cards.card(entry, sectionEntry.slug, "ar", sectionEntry.hasDetailPages, tags_en, i18n, tag_icons, loop.index0, true) }}
 {%- endfor %}
 </div>
+{% if sectionEntry.slug == "restaurants" %}{% include "restaurant-links.njk" %}{% endif %}
 {% endif %}
 {% endif %}
