@@ -2,7 +2,7 @@
 const apps = [
   {
     done: true, // true عند النشر: تمتلئ نقطته بالحبر
-    download: "https://github.com/mohframevision/kashkool/releases/download/v1.1.0/Kashkool.zip",
+    download: "https://github.com/mohframevision/kashkool/releases/download/v1.2.0/Kashkool.zip",
     code: "https://github.com/mohframevision/kashkool",
     issues: "https://github.com/mohframevision/kashkool/issues",
     video: { yt: "rMelRTY236A", poster: "/assets/project100/kashkool-intro.webp" },
@@ -10,12 +10,12 @@ const apps = [
     ar: {
       name: "كشكول",
       status: "متاح للتنزيل",
-      version: "الإصدار 1.1",
+      version: "الإصدار 1.2",
       notes: [
         "ويندوز 11 (جُرّب عليه)، ونتوقع أن يعمل على ويندوز 10. نظام 64 بت.",
         "الحجم 65 ميغابايت، بلا تثبيت: فك الضغط وافتح الملف.",
         "يظهر تحذير أزرق لأن البرنامج غير موقّع: «مزيد من المعلومات» ثم «تشغيل على أي حال».",
-        "يخبرك بالنسخة الجديدة، ولا ينزّلها وحده. من عنده الإصدار 1.0 ينزّل 1.1 من هنا.",
+        "يخبرك بالنسخة الجديدة، ولا ينزّلها وحده. من عنده الإصدار 1.0 ينزّل الجديد من هنا.",
       ],
       made: [
         "النافذة والملفات: برنامج ويندوز صغير بلغة سي شارب. يعرض الواجهة داخل محرّك متصفح إيدج الموجود في ويندوز، بدل أن يحمل معه متصفحاً كاملاً.",
@@ -29,7 +29,7 @@ const apps = [
         "جُرّب على ويندوز 11 فقط، ونتوقع أن يعمل على ويندوز 10.",
         "على ويندوز فقط. لا يوجد تطبيق هاتف، ولا مزامنة بين الأجهزة، ولا مشاركة مع الآخرين.",
         "يخبرك بالنسخة الجديدة، ولا ينزّلها وحده.",
-        "الملفات على جهازك غير مشفّرة. النسخة الاحتياطية يمكن قفلها بكلمة سر، وإن نسيتها فلا طريقة لفتحها، ولا يمكن تغييرها في المكان نفسه.",
+        "الملفات على جهازك غير مشفّرة. النسخة الاحتياطية يمكن قفلها بكلمة سر، وإن نسيتها فلا طريقة لفتحها. ويمكن تغييرها من الإعدادات.",
         "بعض صيغ الفيديو والصوت لا تعمل داخل اللوحة، فتُفتح ببرنامجها.",
         "بطاقة الخريطة وعنوان الرابط يحتاجان إنترنت عند الإضافة.",
       ],
@@ -46,12 +46,12 @@ const apps = [
     en: {
       name: "Kashkool",
       status: "Available",
-      version: "Version 1.1",
+      version: "Version 1.2",
       notes: [
         "Windows 11 (tested); Windows 10 should work. 64-bit.",
         "65 MB, nothing to install: extract the zip and open the file.",
         "Windows shows a blue warning because the app is not signed: “More info”, then “Run anyway”.",
-        "It tells you about a new version but does not download it by itself. If you have version 1.0, download 1.1 here.",
+        "It tells you about a new version but does not download it by itself. If you have version 1.0, download the new one here.",
       ],
       made: [
         "Window and files: a small C# program. It shows the interface in the Edge engine that is already part of Windows instead of carrying a browser with it.",
@@ -65,7 +65,7 @@ const apps = [
         "Tested on Windows 11 only; Windows 10 should work.",
         "Windows only. No phone app, no sync between devices, no sharing.",
         "It tells you about a new version but does not download it by itself.",
-        "Files on your computer are not encrypted. A backup can be locked with a password; if you forget it, nothing can open it, and it cannot be changed in the same place.",
+        "Files on your computer are not encrypted. A backup can be locked with a password; if you forget it, nothing can open it. You can change it in the settings.",
         "Some video and audio formats do not play on a board; they open in their own app.",
         "A map card and a link's title need the internet when you add them.",
       ],
