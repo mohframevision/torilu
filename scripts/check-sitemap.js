@@ -32,7 +32,7 @@ for (const f of allHtmlFiles) {
   if (rel === "admin/index.html" || rel.startsWith("admin/")) continue;
   const html = fs.readFileSync(f, "utf8");
   const isNoindex = /<meta\s+name="robots"[^>]*noindex/i.test(html);
-  if (isNoindex) continue;
+  if (isNoindex || /http-equiv="refresh"/.test(html)) continue; // صفحات التحويل خارج الخريطة
   // index.html الجذر يُمثَّل بالخريطة كـ "/" لا "index.html"
   indexablePages.add(rel.replace(/(^|\/)index\.html$/, "$1"));
 }

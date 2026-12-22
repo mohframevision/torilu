@@ -21,7 +21,7 @@ exports.render = function () {
 
 - Verified places: a place is published only after it is confirmed to exist, be open, and sit at the right map location. Most places also list opening hours and a phone number, checked against recent sources.
 - Menus with real prices for a growing number of restaurants, taken from official sources.
-- Personal visit badges: "Visited in person" marks places the site owner visited, and "Liked" marks places the owner recommends after trying them.
+- Personal visit badges: "Personally visited" marks places the site owner visited, and "I liked it" marks places the owner recommends after trying them.
 - Search by place name, food type, area, or a dish inside a menu, in Arabic, English and Bahraini dialect.
 - Organized by Bahrain's real areas (Manama, Muharraq, Riffa, Juffair, Seef, and more), with a map and a "nearest to me" sort.
 - "Pick for me": a random picker for people who cannot decide where to eat.

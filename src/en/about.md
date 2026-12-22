@@ -36,7 +36,7 @@ You can save what you like to "Favorites" without signing in, and the list is st
 
 This badge means the site owner has been to the place in person, beyond finding its details online. We add it each time we visit a new place.
 
-<h2 id="liked">The “Recommended” badge</h2>
+<h2 id="liked">The “I liked it” badge</h2>
 
 The site owner's personal recommendation. It only appears on places they liked after trying them. A place without it isn't necessarily bad; we just haven't given an opinion on it yet.
 
@@ -44,7 +44,7 @@ The site owner's personal recommendation. It only appears on places they liked a
 
 Torilu gathers information about places; it doesn't review them. A restaurant, cafe or bakery being listed here doesn't mean we recommend it or have rated it; most cards are information only: the name, location and contact details.
 
-When we do give a personal opinion, it is labelled, like the “Recommended” badge. The site owner has to try a place several times first, enough to know the food and how the staff treat customers.
+When we do give a personal opinion, it is labelled, like the “I liked it” badge. The site owner has to try a place several times first, enough to know the food and how the staff treat customers.
 
 If a place has a lot of negative attention online, we will most likely give no opinion on it, positive or negative, unless our own visits there are enough to support one.
 

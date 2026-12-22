@@ -4786,11 +4786,8 @@ h2,
   text-decoration: none;
 }
 
-/* الرئيسية «جرّبناه بأنفسنا»: تجارب حقيقية فقط (src/experiences) — بطاقة واحدة بعرض القراءة،
+/* قسم «جرّبناه بأنفسنا» في الرئيسية (home.njk)، يظهر مع أول تجربة (src/experiences) — بطاقة واحدة بعرض القراءة،
    الصورة كاملة فوق، واسم المكان بخط الجريدة، وكلام الزائر بخط أكبر */
-.exp-hero {
-  grid-template-columns: 1fr;
-}
 .exp-list {
   display: grid;
   gap: var(--space-6);
@@ -4839,13 +4836,6 @@ h2,
   margin: var(--space-4) 0 0;
   font-size: 0.85rem;
   color: var(--color-text-muted);
-}
-.exp-empty {
-  max-width: 560px;
-  margin: var(--space-6) auto 0;
-  text-align: center;
-  color: var(--color-text-muted);
-  text-wrap: pretty;
 }
 
 @media (max-width: 760px) {
@@ -7165,15 +7155,6 @@ a.section-card:active {
   height: 100%;
   pointer-events: none;
   z-index: 6;
-}
-
-/* في الرئيسية «الدليل» هو الإجراء الأساسي الوحيد: زر ممتلئ لا رابط هادئ */
-.exp-directory .d-pick-btn {
-  background: var(--color-primary-fill);
-  color: #fff;
-  padding: 12px 28px;
-  border-radius: var(--radius-pill);
-  border-bottom: 0;
 }
 
 /* روابط صفحات المناطق وأنواع الأكل تحت قائمة المطاعم (restaurant-links.njk) */

@@ -1,49 +1,16 @@
 ---
-layout: base.njk
 permalink: "directory.html"
-title: "الدليل | توريلو — مطاعم وكافيهات ومتاجر وأماكن البحرين"
-description: "دليل أماكن البحرين: مطاعم وكافيهات ومخابز ومتاجر وأماكن كما هي فعلاً، مع منيوهات بالأسعار ومقالات عن الناس والأماكن."
-navActive: "directory"
-pageScript: "home"
-langSwitchUrl: "/en/directory.html"
+eleventyExcludeFromCollections: true
 ---
-{% from "icon.njk" import icon %}
-{# الرئيسية بشكل «د» (هادئ + جريدة): سؤال كبير بخط الجريدة والبحث تحته، ودائرة نقاط بحبر أزرق،
-   ثم «مكان الأسبوع» كخبر رئيسي، وصف حسب الوقت، و«جديد في توريلو»، و«محتار؟».
-   الصفوف يملؤها home.js من بيانات data.js؛ بلا جافاسكربت يبقى البحث وروابط الأقسام شغّالة #}
-{% set t = i18n.ar %}
-<div class="d-dateline"><span id="homeDate"></span><span id="homeEdition">{{ t.home_tagline }}</span></div>
-<section class="d-hero">
-  <div class="d-hero-text">
-    <h1 class="d-hero-title">{{ t.home_hero_title }}</h1>
-    <p class="d-hero-sub">{{ t.home_hero_sub }}</p>
-    <form class="search-box home-search" role="search" action="{{ '/search.html' | url }}">
-      <span class="search-box-icon">{{ icon("search", 20) }}</span>
-      <input type="search" name="q" placeholder="{{ t.search_placeholder }}" aria-label="{{ t.search_aria }}" autocomplete="off" enterkeyhint="search" />
-      <button type="submit" class="search-go">{{ t.search_submit }}</button>
-    </form>
-    <div class="chip-row home-chips" id="homeChips"></div>
-  </div>
-  <div class="d-moon" aria-hidden="true"></div>
-</section>
-
-<section class="home-row" id="homeLead" hidden>
-  <div class="d-head"><h2>{{ t.home_lead }}</h2></div>
-  <a class="d-lead" id="homeLeadCard" href="/"></a>
-</section>
-
-<section class="home-row" id="homeTime" hidden>
-  <div class="d-head"><h2 id="homeTimeTitle"></h2><a id="homeTimeAll" href="{{ '/search.html' | url }}">{{ t.home_see_all }}</a></div>
-  <div class="d-list" id="homeTimeRow"></div>
-</section>
-
-<section class="home-row" id="homeNew" hidden>
-  <div class="d-head"><h2>{{ t.home_new }}</h2></div>
-  <div class="d-list" id="homeNewRow"></div>
-</section>
-
-<section class="d-pick">
-  <h2>{{ t.home_pick_title }}</h2>
-  <p>{{ t.home_pick_desc }}</p>
-  <a class="btn d-pick-btn" href="{{ '/picker.html' | url }}">{{ icon("dice", 20) }}{{ t.home_pick_btn }}</a>
-</section>
+{#- الدليل صار الصفحة الرئيسية (2026-12-22): الرابط القديم يحوّل إليها -#}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>توريلو</title>
+<link rel="canonical" href="{{ site.origin }}/" />
+<meta http-equiv="refresh" content="0; url={{ '/' | url }}" />
+</head>
+<body><p><a href="{{ '/' | url }}">الدليل صار الصفحة الرئيسية</a></p></body>
+</html>

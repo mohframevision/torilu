@@ -31,7 +31,7 @@ for (const f of files) {
   const desc = descMatch ? descMatch[1].trim() : null;
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]*)"/);
   const h1Count = (html.match(/<h1[ >]/g) || []).length;
-  const noindex = /<meta name="robots" content="noindex/.test(html);
+  const noindex = /<meta name="robots" content="noindex|http-equiv="refresh"/.test(html);
 
   if (!title) issues.push(`${rel}: بلا <title>`);
   else {
