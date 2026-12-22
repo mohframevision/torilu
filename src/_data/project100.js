@@ -2,7 +2,7 @@
 const apps = [
   {
     done: true, // true عند النشر: تمتلئ نقطته بالحبر
-    download: "https://github.com/mohframevision/kashkool/releases/download/v1.0.0/Kashkool.zip",
+    download: "https://github.com/mohframevision/kashkool/releases/download/v1.1.0/Kashkool.zip",
     code: "https://github.com/mohframevision/kashkool",
     issues: "https://github.com/mohframevision/kashkool/issues",
     video: { yt: "rMelRTY236A", poster: "/assets/project100/kashkool-intro.webp" },
@@ -10,12 +10,12 @@ const apps = [
     ar: {
       name: "كشكول",
       status: "متاح للتنزيل",
-      version: "الإصدار 1.0",
+      version: "الإصدار 1.1",
       notes: [
         "ويندوز 11 (جُرّب عليه)، ونتوقع أن يعمل على ويندوز 10. نظام 64 بت.",
         "الحجم 65 ميغابايت، بلا تثبيت: فك الضغط وافتح الملف.",
         "يظهر تحذير أزرق لأن البرنامج غير موقّع: «مزيد من المعلومات» ثم «تشغيل على أي حال».",
-        "لا يحدّث نفسه. لتعرف بنسخة جديدة زر هذه الصفحة.",
+        "يخبرك بالنسخة الجديدة، ولا ينزّلها وحده. من عنده الإصدار 1.0 ينزّل 1.1 من هنا.",
       ],
       made: [
         "النافذة والملفات: برنامج ويندوز صغير بلغة سي شارب. يعرض الواجهة داخل محرّك متصفح إيدج الموجود في ويندوز، بدل أن يحمل معه متصفحاً كاملاً.",
@@ -28,16 +28,13 @@ const apps = [
       known: [
         "جُرّب على ويندوز 11 فقط، ونتوقع أن يعمل على ويندوز 10.",
         "على ويندوز فقط. لا يوجد تطبيق هاتف، ولا مزامنة بين الأجهزة، ولا مشاركة مع الآخرين.",
-        "لا يحدّث نفسه.",
-        "الملفات والنسخة الاحتياطية غير مشفّرة.",
-        "النسخة الاحتياطية لا تشمل «النسخ السابقة» للصفحات.",
-        "الصورة أو الملف المحذوف من لوحة يبقى في مجلد كشكول ويأخذ مساحة.",
-        "لا يمكن سحب صفحة من القائمة الجانبية إلى داخل نص صفحة أخرى. استعمل @ بدلاً من ذلك.",
-        "لا يمكن الانتقال بين بطاقات اللوحة بلوحة المفاتيح وحدها.",
+        "يخبرك بالنسخة الجديدة، ولا ينزّلها وحده.",
+        "الملفات على جهازك غير مشفّرة. النسخة الاحتياطية يمكن قفلها بكلمة سر، وإن نسيتها فلا طريقة لفتحها، ولا يمكن تغييرها في المكان نفسه.",
         "بعض صيغ الفيديو والصوت لا تعمل داخل اللوحة، فتُفتح ببرنامجها.",
         "بطاقة الخريطة وعنوان الرابط يحتاجان إنترنت عند الإضافة.",
       ],
       leaves: [
+        "يسأل torilu.com مرة في اليوم على الأكثر عن رقم آخر نسخة. توقفه من الإعدادات: «أخبرني بالنسخ الجديدة».",
         "إضافة خريطة ترسل اسم المكان إلى OpenStreetMap، وتسأل torilu.com عن عنوان خدمة الخرائط.",
         "إضافة رابط تفتح موقعه مرة واحدة لجلب عنوانه وصورته.",
       ],
@@ -49,12 +46,12 @@ const apps = [
     en: {
       name: "Kashkool",
       status: "Available",
-      version: "Version 1.0",
+      version: "Version 1.1",
       notes: [
         "Windows 11 (tested); Windows 10 should work. 64-bit.",
         "65 MB, nothing to install: extract the zip and open the file.",
         "Windows shows a blue warning because the app is not signed: “More info”, then “Run anyway”.",
-        "It does not update itself. Visit this page to hear of a new version.",
+        "It tells you about a new version but does not download it by itself. If you have version 1.0, download 1.1 here.",
       ],
       made: [
         "Window and files: a small C# program. It shows the interface in the Edge engine that is already part of Windows instead of carrying a browser with it.",
@@ -67,16 +64,13 @@ const apps = [
       known: [
         "Tested on Windows 11 only; Windows 10 should work.",
         "Windows only. No phone app, no sync between devices, no sharing.",
-        "It does not update itself.",
-        "Files and backups are not encrypted.",
-        "Backups do not include the “Earlier versions” of pages.",
-        "A picture or file deleted from a board stays in the Kashkool folder and takes up space.",
-        "A page cannot be dragged from the sidebar into another page's text. Use @ instead.",
-        "You cannot move between the cards of a board with the keyboard alone.",
+        "It tells you about a new version but does not download it by itself.",
+        "Files on your computer are not encrypted. A backup can be locked with a password; if you forget it, nothing can open it, and it cannot be changed in the same place.",
         "Some video and audio formats do not play on a board; they open in their own app.",
         "A map card and a link's title need the internet when you add them.",
       ],
       leaves: [
+        "Once a day at most it asks torilu.com for the number of the newest version. Turn it off in Settings: “Tell me about new versions”.",
         "Adding a map sends the place's name to OpenStreetMap, and asks torilu.com for the address of the map service.",
         "Adding a link visits that site once, to get its title and picture.",
       ],
@@ -138,7 +132,7 @@ module.exports = {
     madeTitle: "كيف صُنع",
     knownTitle: "الأخطاء والنواقص المعروفة",
     leavesTitle: "ما يخرج من جهازك",
-    leavesIntro: "كشكول لا يرسل شيئاً، إلا في حالتين تبدؤهما أنت:",
+    leavesIntro: "كشكول لا يرسل شيئاً من كتاباتك. يتصل بالإنترنت في ثلاث حالات فقط:",
     report: ["وجدت خطأ غيرها؟", "افتح بلاغاً على GitHub", "أو راسل", "حساب توريلو في إنستقرام"],
     nextBtn: "تابع الحساب",
   },
@@ -173,7 +167,7 @@ module.exports = {
     madeTitle: "How it was made",
     knownTitle: "Known mistakes and gaps",
     leavesTitle: "What leaves your computer",
-    leavesIntro: "Kashkool sends nothing, except in two cases that you start:",
+    leavesIntro: "Kashkool sends nothing you write. It uses the internet in three cases only:",
     report: ["Found another?", "Open an issue on GitHub", "or write to", "Torilu on Instagram"],
     nextBtn: "Follow the account",
   },
