@@ -2,7 +2,7 @@
 const apps = [
   {
     done: true, // true عند النشر: تمتلئ نقطته بالحبر
-    download: "https://github.com/mohframevision/kashkool/releases/download/v1.2.0/Kashkool.zip",
+    download: "https://github.com/mohframevision/kashkool/releases/download/v1.2.1/Kashkool.zip",
     code: "https://github.com/mohframevision/kashkool",
     issues: "https://github.com/mohframevision/kashkool/issues",
     video: { yt: "rMelRTY236A", poster: "/assets/project100/kashkool-intro.webp" },
@@ -10,7 +10,7 @@ const apps = [
     ar: {
       name: "كشكول",
       status: "متاح للتنزيل",
-      version: "الإصدار 1.2",
+      version: "الإصدار 1.2.1",
       notes: [
         "ويندوز 11 (جُرّب عليه)، ونتوقع أن يعمل على ويندوز 10. نظام 64 بت.",
         "الحجم 65 ميغابايت، بلا تثبيت: فك الضغط وافتح الملف.",
@@ -34,7 +34,7 @@ const apps = [
         "بطاقة الخريطة وعنوان الرابط يحتاجان إنترنت عند الإضافة.",
       ],
       leaves: [
-        "يسأل torilu.com مرة في اليوم على الأكثر عن رقم آخر نسخة. توقفه من الإعدادات: «أخبرني بالنسخ الجديدة».",
+        "يسأل torilu.com مرة في اليوم على الأكثر عن رقم آخر نسخة. توقفه من الإعدادات: «أخبرني بالإصدارات الجديدة».",
         "إضافة خريطة ترسل اسم المكان إلى OpenStreetMap، وتسأل torilu.com عن عنوان خدمة الخرائط.",
         "إضافة رابط تفتح موقعه مرة واحدة لجلب عنوانه وصورته.",
       ],
@@ -46,7 +46,7 @@ const apps = [
     en: {
       name: "Kashkool",
       status: "Available",
-      version: "Version 1.2",
+      version: "Version 1.2.1",
       notes: [
         "Windows 11 (tested); Windows 10 should work. 64-bit.",
         "65 MB, nothing to install: extract the zip and open the file.",
