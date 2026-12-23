@@ -13,7 +13,7 @@ categories:
 dateAdded: 2026-11-24
 coords: 26.1779518, 50.5621434
 links:
-  website: ''
+  website: https://aldamaninternational.com/
   phone: "66664929"
   maps: https://maps.app.goo.gl/DcehyddYPYbsz9SD9
   instagram: https://www.instagram.com/aldaman.bh/
