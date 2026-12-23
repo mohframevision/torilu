@@ -37,6 +37,7 @@ module.exports = [
         AREA_NAMES: "readonly",
         PRICE_TAGS: "readonly",
         SEARCH_DATA: "readonly",
+        ToriluSearch: "readonly",
       },
     },
     rules: {
@@ -47,10 +48,16 @@ module.exports = [
         "error",
         {
           varsIgnorePattern:
-            "^(renderSection|renderFavoritesPage|initRandomPicker|openPickerReveal|sectionLabel|audioBufferToWav|audioBufferToMp3|lsSet|renderFeaturedPick|initPushNotifications|renderTrendingSection|renderExploreProgress)$",
+            "^(placeHref|renderSection|renderFavoritesPage|initRandomPicker|openPickerReveal|sectionLabel|audioBufferToWav|audioBufferToMp3|lsSet|renderFeaturedPick|initPushNotifications|renderTrendingSection|renderExploreProgress)$",
         },
       ],
     },
+  },
+  {
+    // المحرّك يعمل في المتصفح وفي Node (فحص scripts/check-search.js)
+    files: ["src/js/search-core.js"],
+    languageOptions: { globals: { module: "writable", ToriluSearch: "off" } },
+    rules: { "no-control-regex": "off" },
   },
   {
     // main.js وملفات الصفحات (picker/search/home) بنفس الصفحة بلا وحدات: كل واحد يستخدم دوال الثاني العامة
@@ -61,7 +68,7 @@ module.exports = [
     files: ["src/js/picker.js", "src/js/search.js", "src/js/home.js"],
     languageOptions: {
       globals: Object.fromEntries(
-        ["t", "countText", "itemTitle", "sectionLabel", "sfx", "tagLabel", "LINK_META", "buildActionsHtml", "wireItemActions", "showToast", "nearestBranch", "lsGet", "lsSet", "TOGGLE_ICON_SVG", "ICON_SVG", "searchNorm", "itemDesc", "itemHours", "escapeHtml", "titleHtml", "safeUrl", "levenshtein"].map((n) => [n, "readonly"])
+        ["t", "countText", "itemTitle", "sectionLabel", "sfx", "tagLabel", "LINK_META", "buildActionsHtml", "wireItemActions", "showToast", "nearestBranch", "lsGet", "lsSet", "TOGGLE_ICON_SVG", "ICON_SVG", "initSearchSuggestions", "placeHref", "itemDesc", "itemHours", "escapeHtml", "titleHtml", "safeUrl"].map((n) => [n, "readonly"])
       ),
     },
   },

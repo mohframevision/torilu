@@ -56,6 +56,42 @@
   const chips = [...slot.chips, isEn ? "🔧 Garage" : "🔧 كراج"].map((c) => c.replace(/^\S+\s/, ""));
   chipsBox.innerHTML = chips.map((c) => `<a class="filter-chip" href="${searchUrl(c)}">${escapeHtml(c)}</a>`).join("");
 
+  /* صندوق البحث: اقتراحات فورية من نفس محرّك صفحة البحث. كلمة تُكمَل (تفتح نتائجها) ثم أماكن (تفتح صفحتها).
+     الفهرس يُبنى عند لمس الحقل، لا مع فتح الصفحة */
+  const box = document.querySelector(".home-search input");
+  if (box) {
+    let site = null;
+    const ready = () => {
+      if (site) return;
+      site = ToriluSearch.site(SITE_DATA, TAGS_EN, SEARCH_DATA);
+      window
+        .loadMenus()
+        .then(() => {
+          site.addMenus(window.menuOf);
+          if (document.activeElement === box && box.value.trim()) box.dispatchEvent(new Event("input"));
+        })
+        .catch(() => {});
+    };
+    box.addEventListener("focus", ready);
+    initSearchSuggestions(
+      box,
+      (query) => {
+        ready();
+        const want = ToriluSearch.intent(query);
+        if (want.any || !want.text) return []; // جملة فيها «مفتوح» أو سعر: صفحة البحث تجيب عنها كاملة
+        const words = site.complete(query, isEn ? "en" : "ar", 3).map((label) => ({ label, href: searchUrl(label) }));
+        const have = new Set(words.map((x) => x.label));
+        const places = site
+          .search(query)
+          .hits.filter(({ e }) => e.kind === "place" && !have.has(itemTitle(e.item)))
+          .slice(0, 6 - words.length)
+          .map(({ e }) => ({ label: itemTitle(e.item), sub: areaOf(e.item), href: placeHref(e.section, e.item) }));
+        return [...words, ...places];
+      },
+      (row) => (location.href = row.href)
+    );
+  }
+
   // ترتيب يومي ثابت: بذرة من التاريخ (mulberry32)
   const d = new Date();
   let seed = d.getFullYear() * 1000 + d.getMonth() * 40 + d.getDate();
@@ -75,7 +111,6 @@
     return a;
   };
 
-  const hrefOf = (section, item) => base + (isEn && item.detailUrlEn ? item.detailUrlEn : item.detailUrl || `${section}.html?q=${encodeURIComponent(itemTitle(item))}`);
   const areaOf = (item) => {
     const a = (item.tags || []).find((tg) => typeof AREA_NAMES !== "undefined" && AREA_NAMES.includes(tg));
     return a ? (isEn && typeof TAGS_EN !== "undefined" && TAGS_EN[a]) || a : "";
@@ -100,7 +135,7 @@
   // بطاقة «د»: سطر صغير بالأزرق (القسم · النوع)، والاسم بخط الجريدة، والوصف، والمنطقة والساعات
   const card = (section, item, badge) => {
     const kicker = [badge || secName(section), typeOf(item)].filter(Boolean).join(" · ");
-    return `<a class="d-card" href="${hrefOf(section, item)}">
+    return `<a class="d-card" href="${placeHref(section, item)}">
       <small class="d-kicker">${escapeHtml(kicker)}</small>
       <b class="d-title">${titleHtml(itemTitle(item))}</b>
       <span class="d-desc">${escapeHtml(itemDesc(item) || "")}</span>
@@ -128,7 +163,7 @@
     shown.add(lead.id);
     const menuLine = lead.menuCount ? `<span class="d-lead-menu">${escapeHtml(t("home_menu_count").replace("{n}", lead.menuCount))}</span>` : "";
     const box = document.getElementById("homeLeadCard");
-    box.href = hrefOf(ls, lead);
+    box.href = placeHref(ls, lead);
     box.innerHTML = `<span class="d-lead-art plate" aria-hidden="true"><span class="plate-glyph">${escapeHtml(glyphOf(itemTitle(lead)))}</span></span>
       <span class="d-lead-text"><small class="d-kicker">${escapeHtml([secName(ls), typeOf(lead)].filter(Boolean).join(" · "))}</small>
       <b class="d-lead-title">${titleHtml(itemTitle(lead))}</b><span class="d-desc">${escapeHtml(itemDesc(lead) || "")}</span>${menuLine}${meta(lead)}</span>`;

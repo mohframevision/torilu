@@ -4,6 +4,7 @@
   "private": true,
   "description": "موقع توريلو — Eleventy + Sveltia CMS",
   "scripts": {
+    "check:search": "node scripts/check-search.js",
     "start": "eleventy --serve",
     "build": "eleventy && node scripts/check-i18n-parity.js && node scripts/check-sitemap.js && node scripts/minify.js",
     "check:i18n": "eleventy && node scripts/check-i18n-parity.js",

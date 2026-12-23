@@ -84,106 +84,18 @@ function escapeHtml(text) {
 // رابط من البيانات داخل href: بروتوكولات معروفة فقط
 const safeUrl = (u) => (/^(https?:|tel:|mailto:|\/)/i.test(String(u ?? "")) ? escapeHtml(u) : "#");
 
-/* ===== بحث ذكي متسامح مع الأخطاء الإملائية ===== */
-function levenshtein(a, b) {
-  const m = a.length;
-  const n = b.length;
-  if (m === 0) return n;
-  if (n === 0) return m;
-
-  let prevRow = Array.from({ length: n + 1 }, (_, j) => j);
-  for (let i = 1; i <= m; i++) {
-    const currRow = [i];
-    for (let j = 1; j <= n; j++) {
-      currRow[j] =
-        a[i - 1] === b[j - 1]
-          ? prevRow[j - 1]
-          : 1 + Math.min(prevRow[j], currRow[j - 1], prevRow[j - 1]);
-    }
-    prevRow = currRow;
-  }
-  return prevRow[n];
+/* رابط مكان من نتائج البحث وبطاقات الرئيسية: صفحته إن وُجدت، وإلا قسمه مفلتراً باسمه */
+function placeHref(section, item) {
+  const en = window.SITE_LANG === "en";
+  return (en ? "/en/" : "/") + (en && item.detailUrlEn ? item.detailUrlEn : item.detailUrl || `${item.page || section + ".html"}?q=${encodeURIComponent(itemTitle(item))}`);
 }
 
-/* توحيد النص للبحث (فلتر القسم وصفحة البحث search.js معاً): أشكال الألف والتاء المربوطة والياء
-   والتشكيل والتطويل، چ گ ← ج ق، الأرقام العربية والفارسية ← 0-9، والنقطة تبقى بين رقمين فقط
-   (سعر 1.800)، و«ال» بأول الكلمة («الشعلة» = «شعلة») */
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-function searchNorm(text) {
-  return String(text || "")
-    .toLowerCase()
-    .replace(/[ً-ٰٟـ]/g, "") // التشكيل والتطويل
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .replace(/ؤ/g, "و")
-    .replace(/ئ/g, "ي")
-    .replace(/چ/g, "ج")
-    .replace(/گ/g, "ق")
-    .replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d))
-    .replace(/[۰-۹]/g, (d) => FA_DIGITS.indexOf(d))
-    .replace(/٫/g, ".") // الفاصلة العشرية العربية: ١٫٨٠٠ = 1.800
-    .replace(/[^\p{L}\p{N}\s.]/gu, " ")
-    .replace(/(?<!\d)\.|\.(?!\d)/g, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w.replace(/^(و?ال)(?=\S{2,})/, ""))
-    .join(" ");
-}
-
-// كلمات عامة قبل الاسم الحقيقي: «مطعم المحور» يُبحث عنه بـ«المحور»
-const SEARCH_GENERIC = new Set(
-  ["مطعم", "مطاعم", "مقهي", "مقهى", "كافيه", "كافي", "كوفي", "مخبز", "مخابز", "محل", "محلات", "مطبخ", "فرع", "restaurant", "cafe", "coffee", "bakery", "kitchen", "the", "branch"].map((w) => searchNorm(w))
-);
-
-/* مدى تطابق العنصر مع البحث (٠ = ما يطابق): الاسم أولاً، وبالذات بدايته بعد الكلمات
-   العامة، ثم الكلمات الكاملة، ثم التصنيفات والوصف، ثم الأخطاء الإملائية آخر شي */
-function searchScore(item, query) {
-  const q = searchNorm(query);
-  if (!q) return 1;
-  const title = searchNorm(`${item.title || ""} ${item.title_en || ""}`);
-  const names = [item.title, item.title_en].map((tt) => searchNorm(tt).split(" ").filter((w) => !SEARCH_GENERIC.has(w)).join(" "));
-  const words = title.split(" ");
-  const qWords = q.split(" ").filter((w) => !SEARCH_GENERIC.has(w));
-  const core = qWords.join(" ") || q;
-  if (names.some((n) => n === core)) return 100;
-  if (names.some((n) => n.startsWith(core))) return 90;
-  if (qWords.length && qWords.every((w) => words.includes(w))) return 80;
-  if (qWords.length && qWords.every((w) => words.some((tw) => tw.startsWith(w)))) return 70;
-  if (title.includes(q)) return 60;
-  const rest = searchNorm(
-    [item.desc, item.desc_en, item.keywords, ...(item.tags || []).flatMap((tag) => [tag, tagLabel(tag)])]
-      .filter(Boolean)
-      .join(" ")
-  );
-  const restWords = rest.split(" ");
-  if (qWords.length && qWords.every((w) => restWords.includes(w))) return 40;
-  if (rest.includes(q)) return 30;
-  return fuzzyIncludes(`${title} ${rest}`, q) ? 10 : 0;
-}
-
-function fuzzyIncludes(haystack, query) {
-  const hay = (haystack || "").toLowerCase();
-  const q = (query || "").trim().toLowerCase();
-  if (!q) return true;
-  if (hay.includes(q)) return true;
-
-  const hayWords = hay.split(/\s+/).filter(Boolean);
-  const qWords = q.split(/\s+/).filter(Boolean);
-
-  return qWords.every((qw) => {
-    if (qw.length < 2) return hay.includes(qw);
-    const maxDist = qw.length <= 4 ? 1 : 2;
-    return hayWords.some((hw) => hw.includes(qw) || levenshtein(hw, qw) <= maxDist);
-  });
-}
-
-/* ===== قائمة اقتراحات تظهر أثناء الكتابة بصندوق البحث ===== */
-function initSearchSuggestions(searchInput, items, onSelect) {
+/* ===== قائمة اقتراحات تظهر أثناء الكتابة بصندوق البحث (الأقسام، والرئيسية من home.js) =====
+   suggest(query) ← صفوف [{ label, sub?, … }]، وchoose(row) ماذا يحدث عند اختيار أحدها */
+function initSearchSuggestions(searchInput, suggest, choose) {
   if (!searchInput) return;
 
-  let wrap = searchInput.closest(".search-wrap");
+  let wrap = searchInput.closest(".search-wrap, .search-box:not(input)");
   if (!wrap) {
     wrap = document.createElement("div");
     wrap.className = "search-wrap";
@@ -200,6 +112,7 @@ function initSearchSuggestions(searchInput, items, onSelect) {
   // قائمة اقتراحات قابلة للاختيار بالأسهم وEnter، ومفهومة لقارئ الشاشة
   dropdown.id ||= "search-suggestions";
   dropdown.setAttribute("role", "listbox");
+  dropdown.setAttribute("aria-label", searchInput.getAttribute("aria-label") || t("search_aria"));
   searchInput.setAttribute("role", "combobox");
   searchInput.setAttribute("aria-autocomplete", "list");
   searchInput.setAttribute("aria-controls", dropdown.id);
@@ -215,50 +128,25 @@ function initSearchSuggestions(searchInput, items, onSelect) {
     dropdown.innerHTML = "";
   }
 
-  function renderSuggestions() {
+  function render() {
     const query = searchInput.value.trim();
-    if (!query) {
-      close();
-      return;
-    }
-
-    const matches = items
-      .map((item) => ({ item, score: searchScore({ title: item.title, title_en: item.title_en }, query) }))
-      .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 6)
-      .map((r) => r.item);
-
-    if (matches.length === 0) {
-      close();
-      return;
-    }
-
-    dropdown.innerHTML = matches
+    current = query ? suggest(query) : [];
+    if (!current.length) return close();
+    dropdown.innerHTML = current
       .map(
-        (item, i) =>
-          `<div class="search-suggestion" role="option" id="${dropdown.id}-${i}" aria-selected="false" data-id="${escapeHtml(item.id)}">
-            <span>${escapeHtml(itemTitle(item))}</span>
-          </div>`
+        (row, i) =>
+          `<div class="search-suggestion" role="option" id="${dropdown.id}-${i}" aria-selected="false" data-i="${i}"><span>${escapeHtml(row.label)}</span>${row.sub ? `<small>${escapeHtml(row.sub)}</small>` : ""}</div>`
       )
       .join("");
     dropdown.classList.add("open");
     searchInput.setAttribute("aria-expanded", "true");
-    current = matches;
     setActive(-1);
-
-    dropdown.querySelectorAll(".search-suggestion").forEach((el, i) => {
-      el.addEventListener("mousedown", (e) => {
-        e.preventDefault();
-        choose(i);
-      });
-    });
   }
 
-  function choose(i) {
-    searchInput.value = itemTitle(current[i]);
+  function pick(i) {
+    const row = current[i];
     close();
-    onSelect();
+    choose(row);
   }
 
   function setActive(i) {
@@ -271,19 +159,27 @@ function initSearchSuggestions(searchInput, items, onSelect) {
     else searchInput.setAttribute("aria-activedescendant", `${dropdown.id}-${i}`);
   }
 
-  searchInput.addEventListener("input", renderSuggestions);
-  searchInput.addEventListener("focus", renderSuggestions);
+  dropdown.addEventListener("mousedown", (e) => e.preventDefault()); // الحقل لا يفقد التركيز قبل النقرة
+  dropdown.addEventListener("click", (e) => {
+    const el = e.target.closest(".search-suggestion");
+    if (el) pick(Number(el.dataset.i));
+  });
+  searchInput.addEventListener("input", render);
+  searchInput.addEventListener("focus", render);
   searchInput.addEventListener("blur", close);
   searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
-    if (!dropdown.classList.contains("open")) return;
+    if (e.isComposing || !dropdown.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      e.preventDefault(); // حقل البحث يمسح النص بـEsc؛ الأولى تغلق القائمة فقط
+      return close();
+    }
     const n = current.length;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       setActive(e.key === "ArrowDown" ? (activeIdx + 1) % n : (Math.max(activeIdx, 0) - 1 + n) % n);
     } else if (e.key === "Enter" && activeIdx >= 0) {
       e.preventDefault();
-      choose(activeIdx);
+      pick(activeIdx);
     }
   });
 }
@@ -1391,18 +1287,23 @@ function renderSection(section, typeFilter) {
     if (searchInput) searchInput.value = saved.q;
   }
 
+  // نفس محرّك صفحة البحث على أماكن هذا القسم؛ الفهرس يُبنى مع أول بحث
+  let sectionIndex = null;
+  function findInSection(query) {
+    sectionIndex ||= ToriluSearch.site({ [section]: { ...data, items } }, TAGS_EN, SEARCH_DATA);
+    return new Map(sectionIndex.search(query).hits.map((h) => [h.e.item, h.score]));
+  }
+
   function renderGrid(announce = true) {
     const query = (searchInput?.value || "").trim();
     if (announce !== false) ssSet(stateKey, JSON.stringify({ tags: Object.values(active), q: query }));
 
     // الاسم والوصف والتصنيفات باللغتين (رابط مشاركة إنجليزي ?q= يشتغل بالصفحة العربية)
-    const relevance = new Map();
+    const relevance = query ? findInSection(query) : null;
     const filtered = items.filter((item) => {
       const matchesTag = Object.values(active).every((tag) => (item.tags || []).includes(tag));
       if (!matchesTag) return false;
-      const score = searchScore(item, query);
-      relevance.set(item, score);
-      return score > 0;
+      return !relevance || relevance.has(item);
     });
 
     let ranked = filtered.map((item) => {
@@ -1537,7 +1438,14 @@ function renderSection(section, typeFilter) {
       clearTimeout(typingTimer);
       typingTimer = setTimeout(renderGrid, 120);
     });
-    initSearchSuggestions(searchInput, items, renderGrid);
+    initSearchSuggestions(
+      searchInput,
+      (query) => [...findInSection(query).keys()].slice(0, 6).map((item) => ({ label: itemTitle(item) })),
+      (row) => {
+        searchInput.value = row.label;
+        renderGrid();
+      }
+    );
   }
 }
 

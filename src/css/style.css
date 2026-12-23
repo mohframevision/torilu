@@ -4041,6 +4041,35 @@ li {
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
+/* سطر واحد ثابت الارتفاع (إكمال الكلمة أو الفلاتر): النتائج لا تقفز تحته مع كل حرف */
+.search-help {
+  flex-wrap: nowrap;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.search-help .filter-chip {
+  flex: none;
+  color: var(--color-text);
+}
+.search-help .filter-chip.active,
+.search-help .filter-chip:hover {
+  color: #fff;
+}
+.search-help .typed {
+  opacity: 0.6;
+}
+.search-tabs[hidden] {
+  display: none;
+}
+.search-plus {
+  margin-inline-start: 6px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
 .search-block {
   margin-top: var(--space-5);
 }
@@ -4142,7 +4171,6 @@ li {
 }
 .search-tab span {
   font-size: 0.8rem;
-  opacity: 0.8;
 }
 #searchSort:not(:empty) {
   margin-bottom: var(--space-3);
@@ -4227,7 +4255,17 @@ li {
 /* ===== الرئيسية الجديدة ===== */
 
 .home-search {
+  position: relative;
+  top: auto; /* .search-box العام يلتصق تحت الرأس؛ هنا الحقل في مكانه */
+  z-index: 30; /* قائمة الاقتراحات فوق ما تحتها */
   max-width: 760px;
+}
+.home-search .search-suggestions {
+  background: var(--color-surface);
+}
+.search-suggestion small {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
 }
 
 .home-chips {
@@ -4848,6 +4886,7 @@ h2,
   .d-hero {
     position: relative;
     isolation: isolate;
+    z-index: 2; /* قائمة اقتراحات البحث تنزل فوق «مكان الأسبوع» */
   }
   .d-moon {
     position: absolute;

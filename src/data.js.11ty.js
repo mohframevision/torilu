@@ -3,6 +3,14 @@ exports.data = {
   eleventyExcludeFromCollections: true,
 };
 
+const { parseOpeningHours } = require("../eleventy-opening-hours.js");
+// ساعات العمل مضغوطة لفلتر «مفتوح الآن» (search-core.js isOpen): «0123456:510-60» = أيام (0 الأحد) وفتح-إغلاق بالدقائق.
+// فقط لما يُفهم نصه بلا غموض
+const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const mins = (hm) => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3));
+const compactHours = (text) =>
+  (parseOpeningHours(text) || []).map((g) => `${g.dayOfWeek.map((d) => WEEK.indexOf(d.split("/").pop())).join("")}:${mins(g.opens)}-${g.closes === "23:59" ? 1440 : mins(g.closes)}`).join(";");
+
 const { buildSiteData, PRICE_TAGS, splitMenus } = require("../eleventy-app-data.js");
 
 exports.render = function (data) {
@@ -11,8 +19,16 @@ exports.render = function (data) {
   // قيم false والنص الفارغ لا تُكتب (الصفحات تقرأ هذه الحقول كشرط فقط، فالغائب مثل false):
   // ربع حجم البيانات أقل. app-data.json (التطبيق) يبقى كما هو من buildSiteData مباشرة
   for (const sec of Object.values(out))
-    for (const item of sec.items || [])
+    for (const item of sec.items || []) {
+      const oh = compactHours(item.hours_en);
+      if (oh) item.oh = oh;
       for (const [k, v] of Object.entries(item)) if (v === false || v === "") delete item[k];
+    }
+  // محلات السيارات تُعرض في صفحات أنواعها (غسيل، كراج…) لا في car-shops.html: رابط البحث يذهب إليها (placeHref في main.js)
+  for (const item of out["car-shops"]?.items || []) {
+    const type = data.carShopTypes.find((x) => (item.tags || []).includes(x.label));
+    if (type) item.page = `car-shops/${type.slug}.html`;
+  }
 
   return (
     "/* هذا الملف يُنشأ تلقائياً من محتوى src/<section>/*.md عبر Eleventy — لا تعدّله يدوياً هنا،" +
