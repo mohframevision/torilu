@@ -1,6 +1,6 @@
 /* فحص البحث: بحوث حقيقية (عربي، إنجليزي، عربيزي، أخطاء، لوحة مفاتيح خطأ) ونتائجها المتوقعة، على بيانات البناء.
    التشغيل بعد البناء: node scripts/check-search.js [-v] [ملف بحوث آخر.json]
-   كل بحث: q ما يُكتب، expect تعبير نمطي على «الاسم | التصنيفات | المنطقة»، top كم صفاً نفحص، all كلها أو واحد يكفي */
+   كل بحث: q ما يُكتب، expect تعبير نمطي على «الاسم | التصنيفات | المنطقة»، top كم صفاً نفحص، all كلها أو واحد يكفي، none لا نتائج */
 const fs = require("fs");
 const path = require("path");
 const { loadEngine } = require("./search-node.js");
@@ -21,7 +21,8 @@ for (const f of files)
     times.push(performance.now() - t0);
     const rows = r.rows.slice(0, g.top || 3);
     let ok;
-    if (!g.expect) ok = !r.rows.length || r.mode === "near" || r.mode === "fixed";
+    if (g.none) ok = !r.rows.length;
+    else if (!g.expect) ok = !r.rows.length || r.mode === "near" || r.mode === "fixed";
     else {
       const re = new RegExp(g.expect, "i");
       const m = rows.map((x) => re.test(x.text));

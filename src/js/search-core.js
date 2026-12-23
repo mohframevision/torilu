@@ -126,13 +126,14 @@ const ToriluSearch = (() => {
 
   /* ===== الفهرس =====
      docs: [{ fields: [[نص، وزن]…], parent?: رقم المكان الذي يتبعه الصنف }] */
-  function create(synonyms = [], related = []) {
+  function create(synonyms = [], related = [], absent = []) {
     const docs = [];
     const vocab = new Map(); // الكلمة ← { w, posts: [رقم، وزن، رقم، وزن…], syn: مجموعات }
     const groups = synonyms.map((g) => [...new Set(g.map(norm))]);
     const phrases = []; // [العبارة، رقم المجموعة]
     const rel = new Map(); // كلمة ← كلمات قريبة المعنى لا مرادفة («دجاج» ← «بروستد»)، باتجاه واحد وثقة أقل
     related.forEach(([from, ...to]) => rel.set(norm(from), to.map(norm)));
+    const missing = new Set(absent.map(norm)); // يبحث الناس عنها وليست عندنا
     const normed = new Map(); // المنيوهات المشتركة بين الفروع تتكرر نصوصها
     const n1 = (x) => normed.get(x) ?? (normed.set(x, norm(x)), normed.get(x));
     let words = null; // المفردات مرتّبة، تُبنى عند أول بحث بعد كل إضافة
@@ -148,6 +149,8 @@ const ToriluSearch = (() => {
         if (!p.includes(" ")) (term(p).syn ||= []).push(gi);
       })
     );
+
+    [...rel.keys(), ...missing].forEach((w) => (term(w).syn ||= [])); // كلمة معروفة، فلا تُخمَّن
 
     function add(fields, parent = -1) {
       const id = docs.length;
@@ -276,9 +279,13 @@ const ToriluSearch = (() => {
           if (q * 0.9 > best && t && t.posts.length) best = q * 0.9;
         })
       );
+      let relOnly = false;
       (rel.get(w) || []).forEach((p) => {
         const t = vocab.get(p);
-        if (t && t.posts.length && !out.has(t)) out.set(t, 0.55);
+        if (!t || !t.posts.length || out.has(t)) return;
+        out.set(t, 0.55);
+        // لا شيء باسمها عندنا: القريب منها هو الجواب، ونقول للزائر إنه الأقرب
+        if (best < 0.55) [best, relOnly] = [0.55, true];
       });
       // آخر حيلة: نحذف من آخر الكلمة حتى تصير بداية كلمة معروفة، فلا يرجع الزائر بلا شيء
       if (loose && !out.size)
@@ -286,7 +293,7 @@ const ToriluSearch = (() => {
           const p = w.slice(0, k);
           for (let i = lowerBound(p); i < words.length && words[i].w.startsWith(p); i++) put(words[i], 0.3 + words[i].pow * 0.1, true);
         }
-      const res = { out, best, guessed: sure < typed };
+      const res = { out, best, guessed: relOnly || sure < typed };
       if (cache.size > 400) cache.clear();
       cache.set(key, res);
       return res;
@@ -409,7 +416,7 @@ const ToriluSearch = (() => {
       const top = list.length ? list[0].score : 0;
       const kept = list.filter((h) => h.score > top * 0.3);
       const confidence = (cands.reduce((s, c) => s + (phrase ? Math.max(c.best, 0.8) : c.best), 0) / n) * (full ? 1 : 0.55);
-      return { hits: kept, confidence, full: full > 0, words: ws.map((w, k) => ({ w, terms: cands[k].out, best: cands[k].best, guessed: cands[k].guessed })) };
+      return { hits: kept, confidence, full: full > 0, phrase: !!phrase, words: ws.map((w, k) => ({ w, terms: cands[k].out, best: cands[k].best, guessed: cands[k].guessed })) };
     }
 
     /* البحث. mode: "exact" كما كُتب، "fixed" صُحّح إملاؤه، "keyboard" لوحة المفاتيح باللغة الأخرى، "near" الأقرب فقط */
@@ -436,6 +443,8 @@ const ToriluSearch = (() => {
         r.near = true;
       }
       if (mode === "exact" && r.hits.length) mode = r.near || !r.full ? "near" : r.words.some((x) => x.guessed && x.best < 0.62) ? "near" : r.words.some((x) => x.guessed) ? "fixed" : "exact";
+      // «صيدلية» وليست عندنا: لا نخمّن «العدلية»
+      if (r.words.some((x) => missing.has(x.w) && x.best < 0.7 && !r.phrase)) r = { hits: [], confidence: 0, words: [] };
       // الكلمة التي فهمناها، لنقولها للزائر
       const said = r.words.map((x) => {
         if (!x.guessed) return x.w;
@@ -501,7 +510,7 @@ const ToriluSearch = (() => {
     return /فلس|fils/.test(s) && n >= 10 ? n / 1000 : n;
   }
   function site(data, tagsEn, dict) {
-    const engine = create(dict.synonyms, dict.related);
+    const engine = create(dict.synonyms, dict.related, dict.absent);
     const entries = [];
     // عبارات الإكمال أثناء الكتابة: تصنيفات ومناطق وكلمات القاموس وأسماء الأماكن، ثم الأطباق المتكررة
     const labels = { ar: new Map(), en: new Map() };
