@@ -1,9 +1,9 @@
 ---
-title: "معجنات مصطفى"
+title: "معجنات مصطفى - المحرق"
 icon: 🥖
-desc: "مخبز في المحرق."
-title_en: "Mustafa Pastries"
-desc_en: "A bakery in Muharraq."
+desc: "فرع المحرق من معجنات مصطفى، معجنات تركية من ٢٠٠١."
+title_en: "Mustafa Pastries - Muharraq"
+desc_en: "The Muharraq branch of Mustafa Pastries, Turkish pastries since 2001."
 hours: "السبت - الأربعاء ٨ص - ١ص؛ الخميس ٨ص - ١:٣٠ص؛ الجمعة ٤:٣٠م - ١:٣٠ص"
 hours_en: "Sat - Wed 8am - 1am; Thu 8am - 1:30am; Fri 4:30pm - 1:30am"
 categories:
@@ -14,5 +14,5 @@ links:
   website: ''
   phone: "17330505"
   maps: https://www.google.com/maps?cid=6306706714247009764
-  instagram: ''
+  instagram: https://www.instagram.com/mustafapastries_restaurants/
 ---
