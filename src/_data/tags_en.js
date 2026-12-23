@@ -71,6 +71,7 @@ module.exports = {
   "مكملات غذائية": "Supplements",
   "مكتبة": "Bookshop",
   "مشتل": "Plant Nursery",
+  "سوبرماركت": "Supermarket",
   "معدات التصوير واكسسوارته": "Photography Equipment",
   "كاميرات": "Cameras",
   "عدسات": "Lenses",

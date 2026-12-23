@@ -11,6 +11,7 @@ searchPlaceholder_en: "Search for a store… (e.g. clothing, electronics, kids)"
 searchPlaceholder: 'ابحث عن متجر… (مثال: ملابس، إلكترونيات، أطفال)'
 order: 4
 iconOptions:
+  - 🛒
   - 🛍️
   - 📱
   - 👕
@@ -46,5 +47,6 @@ categoryOptions:
   - بصريات
   - شحن ولوجستيات
   - مواد غذائية بالجملة
+  - سوبرماركت
   - تصليح أحذية وحقائب
 ---
