@@ -11,13 +11,11 @@ categories:
   - فطور
   - كرك
   - جو
-incomplete: true # خرائط قوقل تعرضه «مغلق نهائياً» (2026-12-23)، ينتظر تأكيد المالك
 dateAdded: 2026-12-23
-coords: 26.0454916, 50.6103008
 links:
   website: ''
   phone: '33331585'
-  maps: https://www.google.com/maps?cid=13772358457075776244
+  maps: ''
   instagram: https://www.instagram.com/lahtha_bh/
 menuItems:
   - name: "كبدة (صغير / كبير)"
