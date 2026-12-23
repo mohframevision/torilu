@@ -1,9 +1,9 @@
 ---
 title: "مفعوص برجر"
 icon: 🍔
-desc: "مطعم برجر في ضاحية السيف: لحم ودجاج كرسبي وبطاطس بالترافل، ويفتح مساءً فقط."
+desc: "مطعم برجر في ضاحية السيف: لحم ودجاج كرسبي وبطاطس بالترافل، ويفتح مساءً فقط. اللحم محلي طازج، والدجاج من شركة الزاد حسب المطعم."
 title_en: "Mafoos Burger"
-desc_en: "Burger restaurant in Seef District: beef, crispy chicken and truffle fries. Open evenings only."
+desc_en: "Burger restaurant in Seef District: beef, crispy chicken and truffle fries. Open evenings only. The restaurant says it uses fresh local beef and Al Zad chicken."
 hours: "السبت - الأربعاء ٦:٣٠م - ١٢ص؛ الخميس - الجمعة ٦:٣٠م - ١:٣٠ص"
 hours_en: "Sat - Wed 6:30pm - 12am; Thu - Fri 6:30pm - 1:30am"
 categories:

@@ -1,9 +1,9 @@
 ---
 title: "مشويات مرفأ كرزكان"
 icon: 🍽️
-desc: "عربة مشويات وبرجر وأكلات شعبية وباچة مقابل ساحل كرزكان، وفيها مكان ألعاب للأطفال."
+desc: "عربة مشويات وبرجر وأكلات شعبية وباچة مقابل ساحل كرزكان، وفيها مكان ألعاب للأطفال. لحومهم من ملحمة الزعيم حسب المطعم."
 title_en: "Port Grills"
-desc_en: "Food truck opposite Karzakkan beach serving grills, burgers, traditional dishes and pacha, with a kids' play area."
+desc_en: "Food truck opposite Karzakkan beach serving grills, burgers, traditional dishes and pacha, with a kids' play area. The restaurant says its meat comes from Al Zaeem butchery."
 hours: "يومياً ٤م - ١ص"
 hours_en: "Daily 4pm - 1am"
 categories:
