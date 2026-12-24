@@ -51,6 +51,27 @@ document.documentElement.classList.add("js");
   }
 })();
 
+/* وقت اليوم عند الزائر (الطبعة): style.css يختار به رسم الشمس أو القمر، وhome.js أزراره وصفوفه.
+   وسؤال الرئيسية يتبدّل هنا أثناء التحليل، قبل أول رسم، فلا يتغيّر العنوان أمام الزائر */
+(function () {
+  var h = new Date().getHours();
+  var slot = h >= 5 && h < 11 ? "morning" : h >= 11 && h < 16 ? "noon" : h >= 16 && h < 20 ? "evening" : "night";
+  document.documentElement.setAttribute("data-slot", slot);
+  if (!/^\/(en\/)?(index\.html)?$/.test(location.pathname)) return;
+  function ask() {
+    // العنصر التالي للعنوان وصل = نص العنوان اكتمل
+    if (!document.querySelector(".d-hero-sub")) return;
+    mo.disconnect();
+    var title = document.querySelector(".d-hero-title");
+    title.textContent = title.getAttribute("data-" + slot) || title.textContent;
+  }
+  var mo = new MutationObserver(ask);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    mo.disconnect();
+  });
+})();
+
 /* صفحة الجريدة المطويّة (base.njk يضع <link rel="expect"> قبل هذا الملف): أول رسم ينتظر fold.js
    كي تُلتقط الجريدة مطويّة في الانتقال بين الصفحات، لكن لا أكثر من لحظة: على اتصال بطيء يُرفع
    الانتظار فتُرسم الصفحة والسكربتات ما زالت تنزل. np-wait تخفي الورقة إلى أن يطويها fold.js */

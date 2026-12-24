@@ -9,7 +9,7 @@
 <div class="d-dateline"><span id="homeDate"></span><span id="homeEdition">{{ t.home_tagline }}</span></div>
 <section class="d-hero">
   <div class="d-hero-text">
-    <h1 class="d-hero-title">{{ t.home_hero_title }}</h1>
+    <h1 class="d-hero-title" data-morning="{{ t.home_ask_morning }}" data-noon="{{ t.home_ask_noon }}" data-evening="{{ t.home_ask_evening }}" data-night="{{ t.home_ask_night }}">{{ t.home_hero_title }}</h1>
     <p class="d-hero-sub">{{ t.home_hero_sub }}</p>
     <form class="search-box home-search" role="search" action="{{ (pre + 'search.html') | url }}">
       <span class="search-box-icon">{{ icon("search", 20) }}</span>

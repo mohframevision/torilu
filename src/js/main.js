@@ -294,7 +294,35 @@ function svgIcon(name, size = 20) {
   return `<svg width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><use href="${window.ICONS_URL}#${name}"/></svg>`;
 }
 
-const TOGGLE_ICON_SVG = { light: svgIcon("light-mode"), dark: svgIcon("dark-mode"), auto: svgIcon("brightness-auto") };
+/* أيقونة المظهر نقاط طباعة: شمس (فاتح) أو هلال (داكن) أو قرص نصفه ممتلئ (تلقائي). النقاط نفسها
+   تتناثر ثم تتجمّع بالشكل التالي */
+const THEME_DOTS = (() => {
+  const grid = [];
+  for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) grid.push([x, y]);
+  const far = Math.hypot;
+  return {
+    light: grid.filter(([x, y]) => far(x, y) < 2 || (far(x, y) > 2.9 && (!x || !y)) || (Math.abs(x) === 3 && Math.abs(y) === 3)),
+    dark: grid.filter(([x, y]) => far(x, y) < 4.2 && far(x - 1.7, y + 1.5) > 3.1),
+    auto: grid.filter(([x, y]) => far(x, y) < 4.2 && (x < 0 || far(x, y) > 3.1)),
+  };
+})();
+const THEME_DOTS_MAX = Math.max(...Object.values(THEME_DOTS).map((d) => d.length));
+function drawThemeIcon(btn, pref) {
+  const first = !btn.firstChild;
+  if (first) btn.innerHTML = `<svg class="icon" width="22" height="22" viewBox="-11 -11 22 22" fill="currentColor" aria-hidden="true">${'<circle r=".92"/>'.repeat(THEME_DOTS_MAX)}</svg>`;
+  const shape = THEME_DOTS[pref];
+  const still = first || !btn.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  btn.querySelectorAll("circle").forEach((c, i) => {
+    const [x, y] = shape[i % shape.length]; // النقاط الزائدة تختبئ تحت غيرها
+    const from = c.style.transform;
+    const to = `translate(${x * 2.15}px, ${y * 2.15}px)`;
+    c.style.transform = to;
+    if (still) return;
+    const a = Math.random() * Math.PI * 2;
+    const r = 4 + Math.random() * 6;
+    c.animate({ transform: [from, `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`, to] }, { duration: 620 + Math.random() * 160, easing: "cubic-bezier(.3,.7,.3,1)" });
+  });
+}
 
 const ICON_SVG = {
   heart: svgIcon("heart"),
@@ -308,11 +336,6 @@ function initThemeToggle() {
   if (!btn) return;
 
   const KEY = "site_theme_pref";
-  const ICONS = {
-    auto: TOGGLE_ICON_SVG.auto,
-    light: TOGGLE_ICON_SVG.light,
-    dark: TOGGLE_ICON_SVG.dark,
-  };
   const NEXT = { auto: "light", light: "dark", dark: "auto" };
 
   function getPref() {
@@ -327,7 +350,7 @@ function initThemeToggle() {
       document.documentElement.setAttribute("data-theme", pref);
     }
     // أيقونة فقط داخل الزر (الزر مربّع بالهيدر) والشرح النصي بالـ title/aria
-    btn.innerHTML = ICONS[pref];
+    drawThemeIcon(btn, pref);
     const label = `${t("theme_current_label")}: ${t(`theme_label_${pref}`)} — ${t("theme_click_to_toggle")}`;
     btn.title = label;
     btn.setAttribute("aria-label", label);
@@ -357,6 +380,97 @@ function initThemeToggle() {
     root.classList.add("theme-vt");
     document.startViewTransition(() => apply(next)).finished.finally(() => root.classList.remove("theme-vt"));
   });
+}
+
+/* ===== البحر أسفل الصفحة: السفينة تعبر مرة كلما وصل الزائر إليه ===== */
+function initSea() {
+  const sea = document.querySelector(".sea");
+  if (!sea) return;
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting) sea.classList.add("go");
+    },
+    { threshold: 0.4 }
+  );
+  io.observe(sea);
+  sea.querySelector(".sea-track").addEventListener("animationend", (e) => {
+    if (e.animationName === "sea-cross") sea.classList.remove("go");
+  });
+}
+
+/* ===== ساعة الدوام في صفحة المكان: يوم كامل من 96 نقطة (كل ربع ساعة)، الظهر في الأعلى ومنتصف الليل
+   في الأسفل. النقاط الكبيرة وقت الفتح، والعقرب الآن بتوقيت البحرين. oh بصيغة data.js: «0123456:510-60» ===== */
+function hoursState(oh, now = Date.now()) {
+  const d = new Date(now + 3 * 3600e3);
+  const day = d.getUTCDay();
+  const min = d.getUTCHours() * 60 + d.getUTCMinutes();
+  const spans = Array.from({ length: 7 }, () => []);
+  oh.split(";").forEach((part) => {
+    const [days, span] = part.split(":");
+    const [o, c] = span.split("-").map(Number);
+    [...days].forEach((n) => spans[n].push([o, c > o ? c : c + 1440]));
+  });
+  spans.forEach((list) => list.sort((a, b) => a[0] - b[0]));
+  const yesterday = spans[(day + 6) % 7];
+  const late = yesterday.find(([, c]) => min < c - 1440); // دوام أمس ما زال مستمراً بعد منتصف الليل
+  const today = late ? yesterday : spans[day];
+  const open = late || today.find(([o, c]) => min >= o && min < c);
+  const out = { min, spans: today, open: !!open, allDay: false };
+  if (open) {
+    // دوام يلتصق بدوام اليوم التالي («٦م - ١٢ص» ثم «١٢ص - ٦ص») دوام واحد: نتبع السلسلة إلى إغلاقها الحقيقي
+    const base = late ? day + 6 : day;
+    let end = open[1];
+    for (let i = 0; i < 8; i++) {
+      const days = Math.floor(end / 1440);
+      const next = spans[(base + days) % 7].find(([o, c]) => o <= end % 1440 && c > end % 1440);
+      if (!next) break;
+      end = days * 1440 + next[1];
+    }
+    out.allDay = end - (late ? min + 1440 : min) >= 1440;
+    out.closes = end % 1440;
+  } else
+    for (let i = 0; i < 8 && out.opens == null; i++) {
+      const next = spans[(day + i) % 7].find(([o]) => i || o > min);
+      if (next) [out.opens, out.inDays, out.day] = [next[0], i, (day + i) % 7];
+    }
+  return out;
+}
+function initHoursClock() {
+  const oh = document.querySelector(".hours-clock")?.dataset.oh;
+  if (!oh) return;
+  const isEn = window.SITE_LANG === "en";
+  const digits = (s) => (isEn ? s : s.replace(/\d/g, (n) => "٠١٢٣٤٥٦٧٨٩"[n]));
+  const time = (m) => {
+    const h = Math.floor(m / 60) % 24;
+    const mm = m % 60 ? `:${String(m % 60).padStart(2, "0")}` : "";
+    return digits(`${h % 12 || 12}${mm}`) + (isEn ? (h < 12 ? "am" : "pm") : h < 12 ? "ص" : h === 12 ? "ظ" : "م");
+  };
+  const at = (m, r) => {
+    const a = (m / 1440) * Math.PI * 2 + Math.PI / 2; // منتصف الليل أسفل، ومع عقارب الساعة
+    return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+  };
+  const dot = (m, r, size) => `<circle r="${size}" transform="translate(${at(m, r)})"/>`;
+  const draw = () => {
+    const s = hoursState(oh);
+    // ذيل ما بعد منتصف الليل لا يُرسم إن كان العقرب داخله والمكان مغلق: ذاك ذيل الليلة القادمة
+    const inside = (m) => s.spans.some(([o, c]) => (m >= o && m < c) || (m + 1440 < c && (s.open || s.min + 1440 >= c)));
+    const dayName = () => new Intl.DateTimeFormat(isEn ? "en-GB" : "ar-BH", { weekday: "long", timeZone: "UTC" }).format(Date.UTC(2026, 1, 1 + s.day)); // 1 فبراير 2026 أحد
+    const when = s.inDays === 1 ? t("clock_tomorrow") : s.inDays ? dayName() : "";
+    const title = t(s.open ? "clock_open" : "clock_closed");
+    const note = s.allDay ? t("clock_24h") : t(s.open ? "clock_until" : "clock_opens").replace("{when}", when).replace("{time}", time(s.open ? s.closes : s.opens)).replace(/\s+/g, " ");
+    let ring = "";
+    for (let m = 0; m < 1440; m += 15) ring += dot(m, 88, inside(m) ? 2.5 : 0.9);
+    const svg = `<svg viewBox="-104 -104 208 208" role="img" aria-label="${escapeHtml(title + (isEn ? ", " : "، ") + note)}" class="${s.open ? "is-open" : ""}">
+      <g class="hc-ring">${ring}</g>
+      <g class="hc-num">${[0, 360, 720, 1080].map((m) => `<text transform="translate(${at(m, 70)})" dy=".35em">${time(m)}</text>`).join("")}</g>
+      <path class="hc-hand" d="M${at(s.min, 88)}L${at(s.min, 102)}"/><g class="hc-now">${dot(s.min, 88, 5.5)}</g>
+      <text class="hc-title" y="-3">${escapeHtml(title)}</text><text class="hc-note" y="17">${escapeHtml(note)}</text></svg>`;
+    // كل مرة من جديد: نسخ الجريدة المطويّة (fold.js) تحمل الساعة، وتُستبدل عند تغيّر المقاس
+    document.querySelectorAll(".hours-clock").forEach((box) => (box.innerHTML = svg));
+  };
+  draw();
+  setInterval(() => document.hidden || draw(), 60e3);
+  document.addEventListener("visibilitychange", () => document.hidden || draw());
 }
 
 /* ===== قائمة الجوال ===== */
@@ -1775,6 +1889,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initArticleShare();
   initArticleListen();
   initPlaceFav();
+  initSea();
+  initHoursClock();
 
   // تسجيل الـ service worker بكل صفحة (لا بس الرئيسية) — شرط أساسي لصلاحية
   // "إضافة للشاشة الرئيسية" (PWA) بمعظم المتصفحات

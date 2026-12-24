@@ -34,6 +34,7 @@ const PRECACHE = [
   BASE + "js/home.js?v=" + ${v("js/home.js")},
   // أيقونات الواجهة كلها في ملف واحد (src/_data/icons.js)
   ${JSON.stringify(data.icons.href)},
+  ...["morning", "noon", "evening", "night"].map((s) => BASE + "assets/hour-" + s + ".svg"), // قرص الرئيسية لكل وقت
   BASE + "assets/fonts/cairo-arabic.woff2",
   BASE + "assets/fonts/cairo-latin.woff2",
   BASE + "assets/fonts/amiri-arabic.woff2",

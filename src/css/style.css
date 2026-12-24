@@ -7214,3 +7214,216 @@ a.section-card:active {
     padding-inline: 7px;
   }
 }
+
+/* =====================================================================
+   رسوم الحبر (2026-12-24، من scripts/generate-ink.js): قرص الرئيسية حسب وقت اليوم، بحر أسفل الصفحة،
+   قصاصات «اختار لي» السابقة، وساعة الدوام في صفحة المكان
+   ===================================================================== */
+/* data-slot من theme-init.js؛ بلا جافاسكربت يبقى قمر الشعار */
+[data-slot="morning"] .d-moon::before,
+[data-slot="morning"] .d-moon::after {
+  -webkit-mask-image: url("../assets/hour-morning.svg");
+  mask-image: url("../assets/hour-morning.svg");
+}
+[data-slot="noon"] .d-moon::before,
+[data-slot="noon"] .d-moon::after {
+  -webkit-mask-image: url("../assets/hour-noon.svg");
+  mask-image: url("../assets/hour-noon.svg");
+}
+[data-slot="evening"] .d-moon::before,
+[data-slot="evening"] .d-moon::after {
+  -webkit-mask-image: url("../assets/hour-evening.svg");
+  mask-image: url("../assets/hour-evening.svg");
+}
+[data-slot="night"] .d-moon::before,
+[data-slot="night"] .d-moon::after {
+  -webkit-mask-image: url("../assets/hour-night.svg");
+  mask-image: url("../assets/hour-night.svg");
+}
+
+/* الإنجليزية: القرص على اليمين ونصفه خارج الشاشة في الجوال، فيُقلب الهلال كي يبقى جزؤه المضيء ظاهراً */
+[data-slot="night"][dir="ltr"] .d-moon {
+  scale: -1 1;
+}
+
+/* البحر: خطوط موج (قناع يتكرر) والسفينة فوقها. السفينة مرسومة متجهة إلى اليمين، فتُعكس في العربية */
+.site-footer:has(.sea) {
+  padding-bottom: 0;
+}
+.sea {
+  position: relative;
+  height: 168px;
+  margin-top: var(--space-5);
+  overflow: hidden;
+  color: var(--color-primary);
+}
+[dir="rtl"] .sea {
+  transform: scaleX(-1);
+}
+.sea::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 72px;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("../assets/sea-waves.svg") 0 0 / 768px 72px repeat-x;
+  mask: url("../assets/sea-waves.svg") 0 0 / 768px 72px repeat-x;
+}
+/* المسار بعرض البحر كله، فتحريكه بنسبة منه يعبر أي شاشة بـtransform وحده */
+.sea-track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(24%);
+}
+.sea-boat {
+  position: absolute;
+  left: 0;
+  bottom: 56px;
+  width: 140px;
+  height: 107px;
+  transform-origin: 50% 90%;
+}
+@media (min-width: 900px) {
+  .sea {
+    height: 210px;
+  }
+  .sea-boat {
+    width: 190px;
+    height: 145px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .sea-track {
+    transform: translateX(-200px);
+  }
+  .js .sea.go .sea-track {
+    animation: sea-cross 22s linear both;
+  }
+  .js .sea.go .sea-boat {
+    animation: sea-bob 3.6s ease-in-out 6 alternate;
+  }
+}
+@keyframes sea-cross {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sea-bob {
+  from {
+    transform: rotate(-1.4deg) translateY(1px);
+  }
+  to {
+    transform: rotate(1.6deg) translateY(-2px);
+  }
+}
+
+/* قصاصات سابقة: شريط من رأس كل قصاصة يطل من خلف التي أمامها */
+.pk-past {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 94%;
+  height: 56px;
+  margin: 0 auto -12px;
+  padding: 0 var(--space-4) 12px;
+  border: 0;
+  /* يغمق أسفلها بظل القصاصة التي أمامها، فتتميّز الحواف */
+  background: linear-gradient(transparent 45%, rgb(0 0 0 / 0.22)) var(--news);
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  clip-path: polygon(0 5%, 9% 0, 21% 4%, 34% 1%, 47% 5%, 60% 1%, 74% 4%, 88% 0, 100% 4%, 99.4% 100%, 0.5% 100%);
+  transform: rotate(0.9deg);
+  transition: transform 0.25s var(--ease);
+}
+.pk-past:nth-child(even) {
+  transform: rotate(-0.8deg);
+}
+.pk-past b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 1.2rem/1.5 var(--font-serif);
+}
+.pk-past small {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+.pk-past:hover {
+  transform: translateY(-4px);
+}
+.pk-past:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -5px;
+}
+/* تبقى أزرار القصاصة ظاهرة بلا تمرير: ثلاث في الشاشة الطويلة العريضة، ثم اثنتان، ثم واحدة */
+@media (max-width: 599px), (max-height: 880px) {
+  .pk-past:nth-last-child(n + 4) {
+    display: none;
+  }
+}
+@media (max-height: 820px) {
+  .pk-past:nth-last-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-height: 560px) {
+  .pk-past {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (max-height: 820px) {
+  .pk-past ~ .pk-clip {
+    padding-block: 18px 20px;
+  }
+}
+
+/* ساعة الدوام */
+html:not(.js) .hours-clock {
+  display: none;
+}
+/* مكان الساعة محجوز قبل أن يرسمها main.js، فلا تقفز المعلومات تحتها */
+.hours-clock {
+  min-height: calc(208px + var(--space-4) + var(--space-3));
+  display: flow-root;
+}
+.hours-clock svg {
+  display: block;
+  width: 208px;
+  max-width: 100%;
+  margin: var(--space-4) auto var(--space-3);
+}
+.hc-ring,
+.hc-now {
+  fill: var(--color-primary);
+}
+.hc-hand {
+  stroke: var(--color-text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.hc-now {
+  fill: var(--color-text);
+}
+.hours-clock text {
+  text-anchor: middle;
+  fill: var(--color-text-muted);
+  font-size: 11px;
+}
+.hours-clock .hc-title {
+  font: 700 20px var(--font-serif);
+  fill: var(--color-text);
+}
+.hours-clock .is-open .hc-title {
+  fill: var(--color-primary);
+}
+.hours-clock .hc-note {
+  font-size: 13px;
+}

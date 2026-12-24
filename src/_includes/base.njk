@@ -239,6 +239,8 @@
         {% if social.whatsappUrl %}<a href="{{ social.whatsappUrl }}" target="_blank" rel="noopener noreferrer">{{ t.footer_whatsapp }}</a>{% endif %}
       </div>
     </div>
+    {# بحر بخطوط الحبر، وسفينة تعبره حين يصل الزائر إلى آخر الصفحة (initSea في main.js) — زينة #}
+    <div class="sea" aria-hidden="true"><div class="sea-track"><svg class="sea-boat" viewBox="0 0 330 252"><use href="{{ '/assets/sea-boat.svg' | url }}#boat"></use></svg></div></div>
   </footer>
 
   {# شريط سفلي بستايل التطبيقات — يظهر بنفس نقطة الكسر اللي يتحول فيها الهيدر

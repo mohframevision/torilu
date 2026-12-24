@@ -44,8 +44,7 @@
   // التاريخ أعلى الرئيسية مثل الجريدة (بتقويم البحرين)
   const dateEl = document.getElementById("homeDate");
   if (dateEl) dateEl.textContent = new Intl.DateTimeFormat(isEn ? "en-GB" : "ar-BH-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  const h = new Date().getHours();
-  const slotKey = h >= 5 && h < 11 ? "morning" : h >= 11 && h < 16 ? "noon" : h >= 16 && h < 20 ? "evening" : "night";
+  const slotKey = document.documentElement.dataset.slot || "noon"; // theme-init.js
   const slot = SLOTS[slotKey];
   // اسم الطبعة حسب ساعة الزائر بدل الشعار المكرر مع سطر العنوان
   const editionEl = document.getElementById("homeEdition");

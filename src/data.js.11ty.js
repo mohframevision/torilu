@@ -3,13 +3,9 @@ exports.data = {
   eleventyExcludeFromCollections: true,
 };
 
-const { parseOpeningHours } = require("../eleventy-opening-hours.js");
+const { compactHours } = require("../eleventy-opening-hours.js");
 // ساعات العمل مضغوطة لفلتر «مفتوح الآن» (search-core.js isOpen): «0123456:510-60» = أيام (0 الأحد) وفتح-إغلاق بالدقائق.
 // فقط لما يُفهم نصه بلا غموض
-const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const mins = (hm) => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3));
-const compactHours = (text) =>
-  (parseOpeningHours(text) || []).map((g) => `${g.dayOfWeek.map((d) => WEEK.indexOf(d.split("/").pop())).join("")}:${mins(g.opens)}-${g.closes === "23:59" ? 1440 : mins(g.closes)}`).join(";");
 
 const { buildSiteData, PRICE_TAGS, splitMenus } = require("../eleventy-app-data.js");
 

@@ -106,4 +106,10 @@ function build(rows) {
   return [...groups.values()];
 }
 
-module.exports = { parseOpeningHours };
+// الصيغة القصيرة للمتصفح: «0123456:510-60» = الأيام (0 الأحد) ثم فتح-إغلاق بالدقائق؛ "" لو النص غامض
+const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+const compactHours = (text) =>
+  (parseOpeningHours(text) || []).map((g) => `${g.dayOfWeek.map((d) => WEEK.indexOf(d.split("/").pop())).join("")}:${mins(g.opens)}-${g.closes === "23:59" ? 1440 : mins(g.closes)}`).join(";");
+
+module.exports = { parseOpeningHours, compactHours };

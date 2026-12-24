@@ -92,6 +92,8 @@
 <figure class="np-lead-art plate" aria-hidden="true"><span class="plate-glyph">{{ title | replace(r/^(?:(?:ال)?(?:مطعم|مقهى|مخبز|مخابز|مطبخ|مشويات|معجنات|حلويات)|كافيه|كوفي|كافي?تيريا|The|Al|El|Restaurant|Cafe|Café|Bakery)[\s-]+/i, "") | replace(r/^ال(?=.{2})/, "") | first | upper }}</span></figure>{% endif %}
 <div class="np-facts-in">
 <h2>{{ "At a glance" if isEn else "معلومات المكان" }}</h2>
+{%- set oh = (hours_en or ad.hours_en) | compactHours %}
+{% if oh %}<div class="hours-clock" data-oh="{{ oh }}"></div>{% endif %}
 <dl>
   {% if hrs %}<dt>{{ "Hours" if isEn else "الأوقات" }}</dt><dd>{{ hrs }}</dd>{% endif %}
   {% set kinds = [] %}{% for c in cats %}{% if not areas[c] %}{% set kinds = (kinds.push((tags_en[c] or c) if isEn else c), kinds) %}{% endif %}{% endfor %}

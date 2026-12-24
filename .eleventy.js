@@ -98,6 +98,7 @@ module.exports = function (eleventyConfig) {
   );
   // hours_en ← openingHoursSpecification لـJSON-LD (null لو النص غامض) — eleventy-opening-hours.js
   eleventyConfig.addFilter("openingHours", (text) => require("./eleventy-opening-hours.js").parseOpeningHours(text));
+  eleventyConfig.addFilter("compactHours", (text) => require("./eleventy-opening-hours.js").compactHours(text));
   eleventyConfig.addFilter("illusFor", (categories, section) => require("./src/_data/illus.js").illusFor(section, categories));
   eleventyConfig.addFilter("cardFacts", (d) => require("./eleventy-app-data.js").cardFacts(d));
   // صفحة من مجموعة برابطها (العربي مكتوب أحياناً بلا ترميز) — الإنجليزية تقرا شارات صفحتها العربية منها

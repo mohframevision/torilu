@@ -1030,13 +1030,27 @@ function initRandomPicker() {
 
   // الكرة تنفرد قصاصة: clip-path من شكل الكرة (بمكانها) إلى الحافة الممزقة
   // تُبنى القصاصة في مكانها (show: يُظهر مكانها للقياس)
+  let past = []; // الاختيارات السابقة، الأحدث أولاً: قصاصات تطل من خلف الحالية
   function makeClip(item, show) {
+    if (current && current.item !== item) past.unshift(current.item);
+    past = [...new Set(past)].filter((x) => x !== item).slice(0, 3);
     const wrap = document.createElement("div");
     wrap.className = "pk-clipwrap";
     const clip = document.createElement("article");
     clip.className = "pk-clip";
     clip.setAttribute("aria-labelledby", "pkName");
     clip.innerHTML = clipHtml(item);
+    // الأقدم أولاً في الأعلى والأبعد خلفاً
+    [...past].reverse().forEach((old) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pk-past";
+      const name = itemTitle(old);
+      b.innerHTML = `<b>${escapeHtml(name)}</b><small>${escapeHtml(labelOf[sectionOf.get(old)] || sectionLabel(sectionOf.get(old)))}</small>`;
+      b.setAttribute("aria-label", t("picker_past").replace("{name}", name));
+      b.addEventListener("click", () => bringBack(old));
+      wrap.append(b);
+    });
     wrap.append(clip);
     resultBox.replaceChildren(wrap);
     show();
@@ -1047,7 +1061,7 @@ function initRandomPicker() {
     clip.querySelector(".pk-crumple").innerHTML = pkCreases(w, h, seed + 7);
     const torn = pkTorn(seed);
     clip.style.clipPath = pkPoly(torn);
-    return { clip, torn, w, h, seed };
+    return { item, clip, torn, w, h, seed };
   }
   function finishClip(item, made, from) {
     current = made;
@@ -1062,6 +1076,23 @@ function initRandomPicker() {
     busy = false;
     areaSelect.disabled = false;
     (clip.querySelector(".pk-go") || clip.querySelector("a")).focus({ preventScroll: true });
+  }
+  // قصاصة سابقة تُسحب من الخلف إلى الأمام، والحالية ترجع مكانها
+  function bringBack(item) {
+    if (busy) return;
+    busy = true;
+    areaSelect.disabled = true;
+    // «غيره» بعدها لا يعيد المكان نفسه
+    lastBrand = brandOf(item);
+    bag = bag.filter((k) => k !== lastBrand);
+    sfx("again");
+    const made = makeClip(item, () => setStep("clip"));
+    finishClip(item, made, centerOf(ballBox));
+    const anim = made.clip.animate(
+      reduceMotion ? { opacity: [0, 1] } : { transform: ["translateY(-70px) rotate(-2.5deg) scale(.97)", "none"], opacity: [0.4, 1] },
+      { duration: reduceMotion ? 200 : 460, easing: "cubic-bezier(.2,.8,.2,1)" }
+    );
+    anim.onfinish = () => clipDone(made.clip);
   }
   function unfold(item) {
     const from = centerOf(ballBox);
