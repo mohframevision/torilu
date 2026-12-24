@@ -294,33 +294,29 @@ function svgIcon(name, size = 20) {
   return `<svg width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><use href="${window.ICONS_URL}#${name}"/></svg>`;
 }
 
-/* أيقونة المظهر نقاط طباعة: شمس (فاتح) أو هلال (داكن) أو قرص نصفه ممتلئ (تلقائي). النقاط نفسها
-   تتناثر ثم تتجمّع بالشكل التالي */
+/* نقاط مفتاح المظهر: شمس أو هلال بنجمة. النقاط نفسها تتناثر ثم تتجمّع بالشكل الآخر */
 const THEME_DOTS = (() => {
   const grid = [];
   for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) grid.push([x, y]);
   const far = Math.hypot;
   return {
     light: grid.filter(([x, y]) => far(x, y) < 2 || (far(x, y) > 2.9 && (!x || !y)) || (Math.abs(x) === 3 && Math.abs(y) === 3)),
-    dark: grid.filter(([x, y]) => far(x, y) < 4.2 && far(x - 1.7, y + 1.5) > 3.1),
-    auto: grid.filter(([x, y]) => far(x, y) < 4.2 && (x < 0 || far(x, y) > 3.1)),
+    dark: [...grid.filter(([x, y]) => far(x, y) < 4.2 && far(x - 1.7, y + 1.5) > 3.1), [3, -3], [1, -2]],
   };
 })();
 const THEME_DOTS_MAX = Math.max(...Object.values(THEME_DOTS).map((d) => d.length));
-function drawThemeIcon(btn, pref) {
-  const first = !btn.firstChild;
-  if (first) btn.innerHTML = `<svg class="icon" width="22" height="22" viewBox="-11 -11 22 22" fill="currentColor" aria-hidden="true">${'<circle r=".92"/>'.repeat(THEME_DOTS_MAX)}</svg>`;
-  const shape = THEME_DOTS[pref];
-  const still = first || !btn.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  btn.querySelectorAll("circle").forEach((c, i) => {
+function drawThemeDots(box, look, move) {
+  if (!box.firstChild) box.innerHTML = `<svg viewBox="-11 -11 22 22" fill="currentColor" aria-hidden="true">${'<circle r=".92"/>'.repeat(THEME_DOTS_MAX)}</svg>`;
+  const shape = THEME_DOTS[look];
+  box.querySelectorAll("circle").forEach((c, i) => {
     const [x, y] = shape[i % shape.length]; // النقاط الزائدة تختبئ تحت غيرها
     const from = c.style.transform;
     const to = `translate(${x * 2.15}px, ${y * 2.15}px)`;
     c.style.transform = to;
-    if (still) return;
+    if (!move || !c.animate) return;
     const a = Math.random() * Math.PI * 2;
-    const r = 4 + Math.random() * 6;
-    c.animate({ transform: [from, `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`, to] }, { duration: 620 + Math.random() * 160, easing: "cubic-bezier(.3,.7,.3,1)" });
+    const r = 3 + Math.random() * 6;
+    c.animate({ transform: [from, `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`, to] }, { duration: 800 + Math.random() * 200, easing: "cubic-bezier(.45,.05,.35,1)" });
   });
 }
 
@@ -330,55 +326,66 @@ const ICON_SVG = {
   ...Object.fromEntries(["share", "schedule", "location-pin", "language", "call", "photo-camera", "menu-book"].map((n) => [n, svgIcon(n, 16)])),
 };
 
-/* ===== تبديل المظهر: تلقائي (يتبع النظام) / فاتح / داكن ===== */
+/* ===== مفتاح المظهر: فاتح ↔ داكن =====
+   من لم يلمسه يتبع نظام جهازه. ومن أرجعه إلى ما يطابق نظامه عاد إلى المتابعة، فلا حاجة لحالة ثالثة */
 function initThemeToggle() {
   const btn = document.querySelector(".theme-toggle");
   if (!btn) return;
-
+  const root = document.documentElement;
   const KEY = "site_theme_pref";
-  const NEXT = { auto: "light", light: "dark", dark: "auto" };
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
 
-  function getPref() {
-    const stored = lsGet(KEY);
-    return stored === "light" || stored === "dark" ? stored : "auto";
+  btn.innerHTML = '<span class="ts-track"><span class="ts-thumb"><span class="ts-dots"></span></span></span>';
+  const thumb = btn.querySelector(".ts-thumb");
+  let turn = isDark() ? 180 : 0; // زاوية قوس الضوء: أعلى المقبض في الفاتح وأسفله في الداكن
+  function show(move) {
+    const dark = isDark();
+    btn.setAttribute("aria-checked", String(dark));
+    if ((turn % 360 === 180) !== dark) turn += 180; // يدور دائماً إلى الأمام
+    thumb.style.setProperty("--turn", `${turn}deg`);
+    drawThemeDots(thumb.firstChild, dark ? "dark" : "light", move && !calm.matches);
   }
+  show(false);
+  system.addEventListener?.("change", () => show(false));
 
-  function apply(pref) {
-    if (pref === "auto") {
-      document.documentElement.removeAttribute("data-theme");
-    } else {
-      document.documentElement.setAttribute("data-theme", pref);
-    }
-    // أيقونة فقط داخل الزر (الزر مربّع بالهيدر) والشرح النصي بالـ title/aria
-    drawThemeIcon(btn, pref);
-    const label = `${t("theme_current_label")}: ${t(`theme_label_${pref}`)} — ${t("theme_click_to_toggle")}`;
-    btn.title = label;
-    btn.setAttribute("aria-label", label);
-  }
-
-  apply(getPref());
-
-  // المظهر الفعلي (التلقائي يتبع النظام): إن لم يتغيّر اللون فلا انتقال يجمّد الصفحة بلا سبب
-  const isDark = (pref) => (pref === "auto" ? window.matchMedia("(prefers-color-scheme: dark)").matches : pref === "dark");
-
+  let busy = false;
   btn.addEventListener("click", () => {
-    const cur = getPref();
-    const next = NEXT[cur];
-    if (next === "auto") {
-      lsRemove(KEY);
-    } else {
-      lsSet(KEY, next);
-    }
+    if (busy) return; // ضغطات متلاحقة تصير وميضاً: ننتظر حتى يكتمل التحوّل
+    busy = true;
     sfx("theme");
-    // المظهر الجديد يظهر كشبكة نقاط طباعة تكبر حتى تلتحم (style.css: theme-vt). تحسين تدريجي:
-    // بلا الواجهة أو مع تقليل الحركة يتبدّل فوراً كما كان
-    const root = document.documentElement;
-    if (!document.startViewTransition || isDark(cur) === isDark(next) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      apply(next);
+    const swap = () => {
+      const dark = !isDark();
+      if (dark === system.matches) {
+        lsRemove(KEY);
+        root.removeAttribute("data-theme");
+      } else {
+        lsSet(KEY, dark ? "dark" : "light");
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+      }
+      show(true);
+    };
+    const done = () => {
+      busy = false;
+      root.classList.remove("theme-vt");
+    };
+    // الصفحة تتلاشى بهدوء من مظهر إلى آخر (style.css: theme-vt)، والمفتاح وحده يتحرك
+    if (document.startViewTransition) {
+      root.classList.add("theme-vt");
+      document.startViewTransition(swap).finished.then(done, done);
       return;
     }
-    root.classList.add("theme-vt");
-    document.startViewTransition(() => apply(next)).finished.finally(() => root.classList.remove("theme-vt"));
+    // متصفح بلا هذه الواجهة: ستار بلون الصفحة السابقة يتلاشى، بدل قفزة ضوء مفاجئة
+    const veil = document.createElement("div");
+    veil.className = "theme-veil";
+    veil.style.background = getComputedStyle(document.body).backgroundColor;
+    document.body.append(veil);
+    swap();
+    veil.animate({ opacity: [1, 0] }, { duration: 1000, easing: "ease-in-out" }).onfinish = () => {
+      veil.remove();
+      done();
+    };
   });
 }
 

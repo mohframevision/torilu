@@ -6612,39 +6612,142 @@ body {
   }
 }
 
-/* ===== تبديل المظهر كشبكة طباعة: المظهر الجديد يظهر نقاطاً (شبكة مائلة كنقاط الصحف) تكبر حتى
-   تلتحم حبراً كاملاً. main.js يضع theme-vt على <html> مدة الانتقال فقط، فلا يمسّ انتقال الصفحات.
-   قناع واحد على لقطة واحدة لأقل من نصف ثانية؛ الهيدر والشريط السفلي يدخلان اللقطة نفسها ===== */
-@property --vt-dot {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
+/* ===== تبديل المظهر: تلاشٍ هادئ =====
+   المظهر الجديد يظهر فوق القديم تدريجياً في ثانية. لا نقاط ولا حواف متحركة على الشاشة كلها: كانت ترمش
+   وتتعب العين. main.js يضع theme-vt على <html> مدة الانتقال فقط. المفتاح خارج اللقطة كي يتحرك حيّاً */
 html.theme-vt .site-header,
 html.theme-vt .bottom-nav,
 html.theme-vt .bottom-nav a.active::before,
 html.theme-vt .np-fold {
   view-transition-name: none;
 }
+html.theme-vt .theme-toggle {
+  view-transition-name: theme-switch;
+}
+html.theme-vt::view-transition {
+  pointer-events: none;
+}
 html.theme-vt::view-transition-old(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 html.theme-vt::view-transition-new(root) {
-  --vt-screen: radial-gradient(circle, #000 var(--vt-dot), transparent calc(var(--vt-dot) + 4%));
   mix-blend-mode: normal;
-  -webkit-mask:
-    var(--vt-screen) 0 0 / 18px 18px,
-    var(--vt-screen) 9px 9px / 18px 18px;
-  mask:
-    var(--vt-screen) 0 0 / 18px 18px,
-    var(--vt-screen) 9px 9px / 18px 18px;
-  animation: 0.46s cubic-bezier(0.4, 0, 0.2, 1) both theme-dots;
+  animation: vt-fade-in 1s cubic-bezier(0.4, 0, 0.6, 1) both;
 }
-/* النقاط المتجاورة في الشبكة المائلة تلتحم عند 71% من قطر الخانة */
-@keyframes theme-dots {
-  to {
-    --vt-dot: 76%;
+html.theme-vt::view-transition-old(theme-switch) {
+  display: none;
+}
+html.theme-vt::view-transition-new(theme-switch) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* المفتاح: مجرى غائر ومقبض ينزلق فيه (الشمس يميناً والقمر يساراً في اللغتين)، وقوس ضوء يدور حول المقبض:
+   كهرماني في الفاتح وأزرق في الداكن. هذا التوهّج استثناء طلبه المالك لهذا المفتاح وحده */
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --ts-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f5a300;
+}
+.site-header .theme-toggle {
+  --ts-track: #e9e3d8;
+  --ts-thumb: #fffdfa;
+  --ts-light: #f5a300;
+  --ts-x: 26px;
+  width: 60px;
+  border: 0;
+  transition:
+    transform 0.2s ease,
+    --ts-light 0.9s ease;
+}
+.ts-track {
+  position: relative;
+  width: 58px;
+  height: 32px;
+  border-radius: 12px;
+  background: var(--ts-track);
+  box-shadow: inset 0 1px 3px rgb(26 31 41 / 0.22), inset 0 0 0 1px rgb(26 31 41 / 0.06);
+  transition: background-color 0.9s ease;
+}
+.ts-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--ts-thumb);
+  box-shadow: 0 1px 4px rgb(26 31 41 / 0.2);
+  transform: translateX(var(--ts-x));
+  transition:
+    transform 0.8s cubic-bezier(0.5, 0, 0.2, 1),
+    background-color 0.9s ease,
+    --turn 1s cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* القوس نفسه مرتين: خط رفيع على حافة المقبض، ونسخة مغبّشة خلفه هي التوهّج */
+.ts-thumb::before,
+.ts-thumb::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 11px;
+  background: conic-gradient(from calc(var(--turn) - 80deg), transparent, var(--ts-light) 50deg 110deg, transparent 160deg);
+}
+.ts-thumb::before {
+  z-index: -1;
+  inset: -3px;
+  border-radius: 13px;
+  filter: blur(5px);
+  opacity: 0.75;
+}
+.ts-thumb::after {
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ts-dots {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.ts-dots svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header .theme-toggle {
+    --ts-track: #05080f;
+    --ts-thumb: #1c2742;
+    --ts-light: #81aaf7;
+    --ts-x: 0px;
+  }
+}
+:root[data-theme="dark"] .site-header .theme-toggle {
+  --ts-track: #05080f;
+  --ts-thumb: #1c2742;
+  --ts-light: #81aaf7;
+  --ts-x: 0px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-thumb {
+    transition: none;
   }
 }
 
