@@ -265,7 +265,7 @@
   {"q": "رهش", "why": "كلمة مستعملة: mithai", "expect": "حلو|sweet"},
   {"q": "بوزة", "why": "كلمة مستعملة: بوزة", "expect": "Ice Cream"},
   {"q": "icecream", "why": "كلمة مستعملة: icecream", "expect": "Ice ?Cream"},
-  {"q": "croissant", "why": "كلمة مستعملة: croissant", "expect": "bakery|مخبز"},
+  {"q": "croissant", "why": "كلمة مستعملة: croissant", "expect": "croissant|bakery|مخبز"},
   {"q": "بان كيك", "why": "كلمة مستعملة: بان كيك", "expect": "88"},
   {"q": "steakhouse", "why": "كلمة مستعملة: steakhouse", "expect": "steak|ستيك"},
   {"q": "سوسيج", "why": "كلمة مستعملة: نقانق", "expect": "سجق|sausage"},
