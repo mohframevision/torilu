@@ -11,6 +11,7 @@ categories:
   - سندويشات
   - سترة
 dateAdded: 2026-12-24
+verified: true
 coords: 26.1698357, 50.6120945
 links:
   website: https://linktr.ee/sweet.spot.cafe

@@ -58,7 +58,7 @@ module.exports = {
     home_menu_count: "عدد أصناف المنيو: {n}",
     home_tagline: "دليل أماكن البحرين",
     exp_title: "جرّبناه بأنفسنا",
-    exp_visit: "زارها {name}",
+    exp_visit: "زيارة {name}",
     home_see_all: "الكل",
     home_sections: "الأقسام",
     home_morning: "للصباح",

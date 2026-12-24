@@ -46,6 +46,8 @@ Torilu gathers information about places; it doesn't review them. A restaurant, c
 
 When we do give a personal opinion, it is labelled, like the “I liked it” badge. The site owner has to try a place several times first, enough to know the food and how the staff treat customers.
 
+The “We went there ourselves” section on the home page is different: it is one visitor's account of one visit, published in their own words with their name and the date. Any score in it is that visitor's own.
+
 If a place has a lot of negative attention online, we will most likely give no opinion on it, positive or negative, unless our own visits there are enough to support one.
 
 <h2 id="ads">Ads and paid links</h2>
