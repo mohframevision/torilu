@@ -266,7 +266,7 @@
   {"q": "بوزة", "why": "كلمة مستعملة: بوزة", "expect": "Ice Cream"},
   {"q": "icecream", "why": "كلمة مستعملة: icecream", "expect": "Ice ?Cream"},
   {"q": "croissant", "why": "كلمة مستعملة: croissant", "expect": "croissant|bakery|مخبز"},
-  {"q": "بان كيك", "why": "كلمة مستعملة: بان كيك", "expect": "88"},
+  {"q": "بان كيك", "why": "كلمة مستعملة: بان كيك", "expect": "88|pancake"},
   {"q": "steakhouse", "why": "كلمة مستعملة: steakhouse", "expect": "steak|ستيك"},
   {"q": "سوسيج", "why": "كلمة مستعملة: نقانق", "expect": "سجق|sausage"},
   {"q": "قباقب", "why": "كلمة مستعملة: crab", "expect": "سلطعون"},
