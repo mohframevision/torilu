@@ -4,8 +4,6 @@ icon: 🍽️
 desc: "مطعم في الرفاع."
 title_en: "Hi-Look Burger"
 desc_en: "A restaurant in Riffa."
-hours: "يومياً ٤ص - ١٢ص"
-hours_en: "Daily 4am - 12am"
 categories:
   - الرفاع
 dateAdded: 2026-11-10
