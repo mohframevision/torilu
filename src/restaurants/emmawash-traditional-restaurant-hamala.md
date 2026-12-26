@@ -1,5 +1,5 @@
 ---
-title: "مطعم اموّش الشعب"
+title: "مطعم اموّش الشعبي"
 icon: 🍽️
 desc: "مطعم في الهملة."
 title_en: "Emmawash Traditional Restaurant"

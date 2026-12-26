@@ -1,5 +1,5 @@
 ---
-title: "فريج الطفشي وجسوم لأكلات الشعبية"
+title: "فريج الطفشي وجسوم للأكلات الشعبية"
 icon: 🍽️
 desc: "مطعم في الفاتح."
 title_en: "Fareej Al-Tafashi and Jasoom for Traditional Food"

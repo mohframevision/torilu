@@ -10,7 +10,7 @@ hours_en: "Sat - Wed 10am - 1pm & 3pm - 9pm; Thu 10am - 9pm; Fri Closed"
 categories:
   - إلكترونيات
   - إكسسوارات
-  - معدات التصوير واكسسوارته
+  - معدات التصوير وإكسسواراته
   - عدسات
   - كاميرات
 categoriesCustom: []

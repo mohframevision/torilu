@@ -2,7 +2,7 @@
 title: "ليلو أرتيزان باتيسري"
 icon: 🍽️
 desc: "مطعم في بوعشيرة."
-title_en: "Lilou Artisan Patisierie"
+title_en: "Lilou Artisan Patisserie"
 desc_en: "A restaurant in Bu Ashira."
 categories:
   - بوعشيرة

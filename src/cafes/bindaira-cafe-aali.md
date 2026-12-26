@@ -1,9 +1,9 @@
 ---
-title: بنديرة كافيه - مجمع عالي
+title: "بنديرة كافيه - مجمع العالي"
 icon: "☕"
-desc: "كافيه داخل مجمع عالي يقدّم الفطور والغداء والعشاء."
-title_en: Bindaira Cafe - A'ali Complex
-desc_en: "A cafe inside A'ali Complex serving breakfast, lunch and dinner."
+desc: "كافيه داخل مجمع العالي بالسيف يقدّم الفطور والغداء والعشاء."
+title_en: "Bindaira Cafe - Al Aali Mall"
+desc_en: "A cafe inside Al Aali Mall, Seef, serving breakfast, lunch and dinner."
 categories:
   - فطور
   - السيف

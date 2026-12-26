@@ -1,9 +1,9 @@
 ---
 title: "حلويات خلود شويطر الحورة - راس رمان"
-icon: 🍽️
-desc: "مطعم في راس رمان."
+icon: "🍰"
+desc: "حلويات في راس رمان."
 title_en: "Khulood Showaiter Sweets - Ras Rumman"
-desc_en: "A restaurant in Ras Rumman."
+desc_en: "A sweets shop in Ras Rumman."
 hours: "يومياً ٩:٣٠ص - ١م، ٤:٣٠م - ١٠م"
 hours_en: "Daily 9:30am - 1pm, 4:30pm - 10pm"
 categories:

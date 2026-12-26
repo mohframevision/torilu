@@ -73,7 +73,7 @@ module.exports = {
   "مشتل": "Plant Nursery",
   "سوبرماركت": "Supermarket",
   "مواد غذائية": "Food Products",
-  "معدات التصوير واكسسوارته": "Photography Equipment",
+  "معدات التصوير وإكسسواراته": "Photography Equipment",
   "كاميرات": "Cameras",
   "عدسات": "Lenses",
   "بصريات": "Optics",

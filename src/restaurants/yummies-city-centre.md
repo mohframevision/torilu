@@ -8,7 +8,7 @@ categories:
   - برجر
   - سندويشات
   - وجبات سريعة
-  - المنامة
+  - السيف
 dateAdded: 2026-10-19
 links:
   website: 'https://www.yummies.bh/'
@@ -18,7 +18,7 @@ links:
 lat: 26.2340028
 lng: 50.5521254
 menuItems:
-  - name: "وجبة تويز راب"
+  - name: "وجبة توينز راب"
     name_en: "Twins Wrap Meal"
     price: "2.300 BD"
   - name: "وجبة هالبينو سماش"

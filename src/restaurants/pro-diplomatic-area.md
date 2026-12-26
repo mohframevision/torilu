@@ -3,7 +3,7 @@ title: "برو"
 icon: 🍽️
 desc: "مطعم في المنطقة الدبلوماسية."
 title_en: "PRO"
-desc_en: "A restaurant in Diplomatic Area."
+desc_en: "A restaurant in the Diplomatic Area."
 hours: "يومياً ٥م - ١١م"
 hours_en: "Daily 5pm - 11pm"
 categories:

@@ -16,7 +16,7 @@ langSwitchUrl: "/about.html"
 
 ## What will you find on Torilu?
 
-- **A guide to places:** cards with the location, map, phone, hours and contact accounts, and for some restaurants a **menu with prices**.
+- **A guide to places:** cards with the location on the map, plus phone, hours and social accounts where available, and for some restaurants a **menu with prices**.
 - **Smart search:** search by place name, kind of food, or even the name of a dish inside a menu, and filter by area and category.
 - **"Pick for me":** if you can't decide where to eat, it chooses a place for you with a simple game.
 - **"Near me":** sorts places by how close they are to you (if you allow location, and we don't store it).
@@ -24,7 +24,7 @@ langSwitchUrl: "/about.html"
 
 ## How do we collect the information?
 
-We collect place data from public sources: the places' own accounts, their ordering systems and some open maps, then organize it with AI assistance, and the site owner reviews it. We don't publish a place before confirming it exists, is open, and sits at the right spot on the map. Hours, phone numbers and menus are added as we go. If you see outdated or wrong information, please tell us so we can fix it.
+We collect place data from public sources: the places' own accounts, their ordering systems and some open maps, then organize it with AI assistance, and the site owner reviews it. We don't publish a place before confirming it exists and is open and, if it has premises to visit, that it sits at the right spot on the map. Hours, phone numbers and menus are added as we go. If you see outdated or wrong information, please tell us so we can fix it.
 
 ## Is the current content final?
 
@@ -44,7 +44,7 @@ The site owner's personal recommendation. It only appears on places they liked a
 
 Torilu gathers information about places; it doesn't review them. A restaurant, cafe or bakery being listed here doesn't mean we recommend it or have rated it; most cards are information only: the name, location and contact details.
 
-When we do give a personal opinion, it is labelled, like the “I liked it” badge. The site owner has to try a place several times first, enough to know the food and how the staff treat customers.
+When we do give a personal opinion, it is labelled, like the “I liked it” badge. The site owner has to try a place more than once first, enough to know the food and how the staff treat customers.
 
 The “We went there ourselves” section on the home page is different: it is one visitor's account of one visit, published in their own words with their name and the date. Any score in it is that visitor's own.
 

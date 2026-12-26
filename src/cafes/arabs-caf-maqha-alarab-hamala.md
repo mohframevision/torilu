@@ -2,7 +2,7 @@
 title: "مقهى العرب"
 icon: ☕
 desc: "كافيه في الهملة."
-title_en: "Arabs Caf (Maqha AlArab)"
+title_en: "Arabs Café (Maqha AlArab)"
 desc_en: "A cafe in Hamala."
 categories:
   - الهملة

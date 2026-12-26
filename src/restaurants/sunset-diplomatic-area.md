@@ -3,7 +3,7 @@ title: "صن ست"
 icon: 🍽️
 desc: "مطعم في المنطقة الدبلوماسية."
 title_en: "Sunset"
-desc_en: "A restaurant in Diplomatic Area."
+desc_en: "A restaurant in the Diplomatic Area."
 nameTranslated: true
 categories:
   - المنطقة الدبلوماسية

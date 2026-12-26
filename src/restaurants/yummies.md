@@ -20,7 +20,7 @@ links:
 lat: 26.2125839
 lng: 50.5617384
 menuItems:
-  - name: "وجبة تويز راب"
+  - name: "وجبة توينز راب"
     name_en: "Twins Wrap Meal"
     price: "2.300 BD"
   - name: "وجبة هالبينو سماش"

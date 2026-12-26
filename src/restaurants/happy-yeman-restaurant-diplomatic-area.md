@@ -3,7 +3,7 @@ title: "مطعم اليمن السعيد"
 icon: 🍽️
 desc: "مطعم في المنطقة الدبلوماسية."
 title_en: "Happy Yeman Restaurant"
-desc_en: "A restaurant in Diplomatic Area."
+desc_en: "A restaurant in the Diplomatic Area."
 hours: "يومياً ٢٤ ساعة"
 hours_en: "Open 24 hours"
 categories:

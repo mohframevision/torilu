@@ -84,7 +84,7 @@ menuItems:
   - name: "بوريتو الروبيان المقلي"
     name_en: "Fried Shrimp Burrito"
     price: "5.300 BD"
-  - name: "بوريتو الكامينو بالروبيان المشوي"
+  - name: "بوريتو إل كامينو بالروبيان المشوي"
     name_en: "El Camino Grilled Shrimp Burrito"
     price: "5.900 BD"
   - name: "كاساديا الدجاج"

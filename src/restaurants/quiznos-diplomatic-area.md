@@ -3,7 +3,7 @@ title: "كويزنوز"
 icon: 🥪
 desc: "وجبات سريعة في المنطقة الدبلوماسية."
 title_en: "Quiznos"
-desc_en: "Fast food in Diplomatic Area."
+desc_en: "Fast food in the Diplomatic Area."
 nameTranslated: true
 categories:
   - وجبات سريعة

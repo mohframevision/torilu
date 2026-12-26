@@ -16,7 +16,7 @@
       title: "home_morning",
       chips: isEn ? ["🍳 Breakfast", "🫖 Karak", "🥐 Pastries", "☕ Specialty coffee", "🥖 Bakery"] : ["🍳 فطور", "🫖 كرك", "🥐 معجنات", "☕ قهوة مختصة", "🥖 مخبز"],
       sections: ["bakeries", "cafes", "restaurants"],
-      tags: ["إفطار", "معجنات", "كرك", "قهوة مختصة"],
+      tags: ["فطور", "إفطار", "معجنات", "كرك", "قهوة مختصة"],
       query: isEn ? "Breakfast" : "فطور",
     },
     noon: {

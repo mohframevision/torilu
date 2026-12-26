@@ -3,7 +3,7 @@ title: "سيني كافيه"
 icon: ☕
 desc: "كافيه في المنطقة الدبلوماسية."
 title_en: "Cine Cafe"
-desc_en: "A cafe in Diplomatic Area."
+desc_en: "A cafe in the Diplomatic Area."
 categories:
   - المنطقة الدبلوماسية
 dateAdded: 2026-11-10

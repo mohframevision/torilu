@@ -6,8 +6,8 @@ title_en: Adam Subs
 desc_en: A variety of burgers and subs, with delivery via several apps.
 verified: true
 liked: true
-hours: "يومياً ١٠ص - ٢ص (الجمعة من ٥م)"
-hours_en: "Daily 10am - 2am (Friday from 5pm)"
+hours: "السبت - الخميس ١٠ص - ٢ص؛ الجمعة ٥م - ٢ص"
+hours_en: "Sat - Thu 10am - 2am; Fri 5pm - 2am"
 categories:
   - برجر
   - سندويشات
@@ -30,7 +30,7 @@ menuItems:
   - name: "فيليز تشيز ستيك (منفرد / وجبة)"
     name_en: "Philly Cheese Steak (solo / meal)"
     price: "1.200 / 1.950 BD"
-  - name: "ملعومي (دجاج/لحم) (منفرد / وجبة)"
+  - name: "ملغومي (دجاج/لحم) (منفرد / وجبة)"
     name_en: "Malgoomi Chicken/Beef (solo / meal)"
     price: "1.300 / 2.000 BD"
   - name: "هالبينو تشيز ستيك (منفرد / وجبة)"
@@ -48,7 +48,7 @@ menuItems:
   - name: "دبل برجر بالفطر (منفرد / وجبة)"
     name_en: "Double Wild Mushroom (solo / meal)"
     price: "2.000 / 2.750 BD"
-  - name: "فولكينو برجر (منفرد / وجبة)"
+  - name: "فولكانو برجر (منفرد / وجبة)"
     name_en: "Volcano Burger (solo / meal)"
     price: "1.300 / 2.000 BD"
   - name: "فيجي برجر (منفرد / وجبة)"

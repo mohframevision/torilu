@@ -45,7 +45,7 @@ langSwitchUrl: "/en/contact.html"
     <textarea id="message" name="message" required placeholder="اكتب رسالتك هنا… (اسم المكان، رابط الموقع/الخرائط/إنستقرام إن وجد)" minlength="5" maxlength="5000"></textarea>
   </div>
 
-  <p id="ownerRemoveNote" class="biz-note" hidden>قبل الإزالة أتأكّد من المحل نفسه عبر رقمه أو حسابه الرسمي في إنستقرام الظاهرَين في صفحته على توريلو، لا عبر الرقم المكتوب في النموذج، كي لا يُزيل أحدٌ محلاً ليس له.</p>
+  <p id="ownerRemoveNote" class="biz-note" hidden>قبل الإزالة أتأكّد من المحل نفسه عبر رقمه أو حسابه الرسمي المنشور علناً، لا عبر الرقم المكتوب في النموذج، كي لا يُزيل أحدٌ محلاً ليس له.</p>
 
   <button type="submit" id="submitBtn" class="btn">
     <span id="btnText">إرسال</span>

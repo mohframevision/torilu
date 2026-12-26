@@ -60,6 +60,14 @@ module.exports = [
     tip_en: "Ask about the fabric or leather type used and the warranty period before agreeing.",
   },
   {
+    slug: "glass",
+    label: "زجاج سيارات",
+    label_en: "Auto Glass",
+    icon: "🪟",
+    tip: "اذكر طراز سيارتك وسنة صنعها، واسأل عن مدة الضمان قبل أن توافق.",
+    tip_en: "Mention your car's model and year, and ask about the warranty period before agreeing.",
+  },
+  {
     slug: "tires",
     label: "إطارات",
     label_en: "Tires",

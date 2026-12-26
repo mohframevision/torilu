@@ -1,12 +1,13 @@
 ---
 title: "مطعم مرمرة اسطنبول"
-icon: 🥖
-desc: "مخبز في الرفاع."
+icon: "🍽️"
+desc: "مطعم تركي في الرفاع."
 title_en: "Marmara Istanbol Turkish"
-desc_en: "A bakery in Riffa."
+desc_en: "A Turkish restaurant in Riffa."
 hours: "يومياً ٤م - ١ص"
 hours_en: "Daily 4pm - 1am"
 categories:
+  - تركي
   - الرفاع
 dateAdded: 2026-11-10
 coords: 26.1220812, 50.5794326

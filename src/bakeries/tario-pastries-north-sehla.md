@@ -2,7 +2,7 @@
 title: "حلويات طارق - المقشع"
 icon: 🥖
 desc: "مخبز في المقشع."
-title_en: "Tario Pastries - Al Maqsha"
+title_en: "Tariq Pastries - Al Maqsha"
 desc_en: "A bakery in Al Maqsha."
 hours: "يومياً ٨ص - ١٠م"
 hours_en: "Daily 8am - 10pm"

@@ -2,7 +2,7 @@
 title: "حلويات طارق - الرفاع"
 icon: 🥖
 desc: "مخبز في الرفاع."
-title_en: "Tariq Pasteries - Riffa"
+title_en: "Tariq Pastries - Riffa"
 desc_en: "A bakery in Riffa."
 hours: "يومياً ٨ص - ١٠م"
 hours_en: "Daily 8am - 10pm"

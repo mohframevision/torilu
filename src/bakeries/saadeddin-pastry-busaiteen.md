@@ -1,5 +1,5 @@
 ---
-title: "حلويات سعدالدين البستين - بسيتين"
+title: "حلويات سعد الدين - بسيتين"
 icon: 🍰
 desc: "حلويات في بسيتين."
 title_en: "Saadeddin Pastry - Busaiteen"

@@ -336,7 +336,7 @@
           // بلا صفحة خاصة: يفتح قسمه مبحوثاً باسمه، كما تفعل الرئيسية والبحث
           const title = (en && it.title_en) || it.title;
           const row = el("a");
-          row.href = (en ? "/en/" : "/") + ((en && it.detailUrlEn) || it.detailUrl || slug + ".html?q=" + encodeURIComponent(title));
+          row.href = placeHref(slug, it);
           row.append(el("b", "", title), el("i", "", kind));
           li.append(row);
           ul.append(li);

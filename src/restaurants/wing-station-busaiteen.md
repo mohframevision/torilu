@@ -1,7 +1,7 @@
 ---
 title: "وينق ستيشن"
 icon: "🍗"
-desc: "أجنحة وقطع دجاج وتندرز بـ١٩ نكهة تختار منها، ومعها سماش برجر وبطاطس لودد، في ساية البسيتين."
+desc: "أجنحة وقطع دجاج وتندرز بـ١٩ نكهة تختار منها، ومعها سماش برجر وبطاطس لودد، في السايه بالبسيتين."
 title_en: "Wing Station"
 desc_en: "Wings, bites and tenders with 19 flavors to pick from, plus smash burgers and loaded fries, in Al Sayah, Busaiteen."
 hours: "السبت - الأربعاء ٤:٣٠م - ١:٣٠ص؛ الخميس - الجمعة ٤:٣٠م - ٢:٣٠ص"

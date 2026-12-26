@@ -3,7 +3,7 @@ title: "الضمان للإلكترونيات"
 icon: 📱
 desc: "إلكترونيات وإكسسوارات وصيانة وألعاب فيديو في جد علي، شارع الخدمات."
 title_en: "Al-Daman Electronics"
-desc_en: "Electronics, accessories, repairs and video games in Jidali, Services Street."
+desc_en: "Electronics, accessories, repairs and video games in Jid Ali, Services Street."
 hours: "السبت - الخميس ١٠ص - ١٢ص؛ الجمعة ٤م - ١٢ص"
 hours_en: "Sat - Thu 10am - 12am; Fri 4pm - 12am"
 categories:

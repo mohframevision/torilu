@@ -15,7 +15,7 @@ lat: 26.2334276
 lng: 50.5192457
 langSwitchUrl: "/en/places/bahrain-fort.html"
 image: /assets/uploads/ondrej-bocek-hEPkfOY7ibY-unsplash.jpg
-imageCredit: "Ondřej Boček · Unsplash"
+imageCredit: "Ondřej Boček · Unsplash License"
 imageCreditUrl: "https://unsplash.com/photos/hEPkfOY7ibY"
 ---
 
@@ -41,7 +41,7 @@ imageCreditUrl: "https://unsplash.com/photos/hEPkfOY7ibY"
 ## معلومات عملية
 
 - **الموقع**: الساحل الشمالي لجزيرة البحرين، على بعد نحو 6 كم من المنامة
-- **ساعات العمل**: القلعة يومياً 8 صباحاً - 6 مساءً، المتحف 8 صباحاً - 6 مساءً (مغلق أيام الاثنين)
+- **ساعات العمل**: القلعة يومياً 8 صباحاً - 8 مساءً، المتحف 8 صباحاً - 6 مساءً (مغلق أيام الاثنين)
 
 ## طريقة الوصول
 

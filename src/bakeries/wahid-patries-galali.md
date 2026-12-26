@@ -1,9 +1,9 @@
 ---
 title: "معجنات وحيد - قلالي"
 icon: 🍰
-desc: "حلويات في قلالي."
-title_en: "Wahid Patries - Galali"
-desc_en: "A sweets shop in Galali."
+desc: "معجنات في قلالي."
+title_en: "Wahid Pastries - Galali"
+desc_en: "A pastry shop in Galali."
 hours: "السبت - الخميس ٨ص - ١ص؛ الجمعة ١م - ١ص"
 hours_en: "Sat - Thu 8am - 1am; Fri 1pm - 1am"
 categories:

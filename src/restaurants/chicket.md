@@ -1,12 +1,14 @@
 ---
-title: "تشيكيت"
+title: "تشيكيت - سترة"
 icon: 🍽️
-desc: "مطعم في البحرين."
-title_en: "Chicket"
-desc_en: "A restaurant in Bahrain."
+desc: "وجبات سريعة في سترة."
+title_en: "Chicket - Sitra"
+desc_en: "Fast food in Sitra."
 hours: "يومياً ١١ص - ٣ص"
 hours_en: "Daily 11am - 3am"
-categories: []
+categories:
+  - وجبات سريعة
+  - سترة
 dateAdded: 2026-11-10
 coords: 26.1650058, 50.6105815
 links:

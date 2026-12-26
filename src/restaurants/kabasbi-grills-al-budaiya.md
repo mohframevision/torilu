@@ -2,7 +2,7 @@
 title: "مطعم كبابي"
 icon: 🍽️
 desc: "مطعم في البديع."
-title_en: "Kabasbi Grills"
+title_en: "Kababi Grills"
 desc_en: "A restaurant in Al Budaiya."
 hours: "يومياً ٦م - ١ص"
 hours_en: "Daily 6pm - 1am"

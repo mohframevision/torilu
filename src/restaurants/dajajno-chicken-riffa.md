@@ -2,7 +2,7 @@
 title: "دجاجيو تشيكن - الرفاع"
 icon: 🍽️
 desc: "مطعم في الرفاع."
-title_en: "Dajajno Chicken - Riffa"
+title_en: "Dajajio Chicken - Riffa"
 desc_en: "A restaurant in Riffa."
 hours: "يومياً ١٠ص - ٢ص"
 hours_en: "Daily 10am - 2am"

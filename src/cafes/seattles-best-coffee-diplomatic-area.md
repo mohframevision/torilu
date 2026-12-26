@@ -3,7 +3,7 @@ title: "سياتلز بست كوفي"
 icon: ☕
 desc: "كافيه في المنطقة الدبلوماسية."
 title_en: "Seattles Best Coffee"
-desc_en: "A cafe in Diplomatic Area."
+desc_en: "A cafe in the Diplomatic Area."
 nameTranslated: true
 categories:
   - المنطقة الدبلوماسية

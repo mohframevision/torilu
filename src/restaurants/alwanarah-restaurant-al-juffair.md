@@ -2,7 +2,7 @@
 title: "مطعم المنارة"
 icon: 🍽️
 desc: "مطعم في الجفير."
-title_en: "Alwanarah Restaurant"
+title_en: "Al Manarah Restaurant"
 desc_en: "A restaurant in Al-Juffair."
 categories:
   - الجفير

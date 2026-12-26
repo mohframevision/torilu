@@ -46,7 +46,7 @@ langSwitchUrl: "/contact.html"
     <textarea id="message" name="message" required placeholder="Write your message here… (place name, website/maps/Instagram link if available)" minlength="5" maxlength="5000"></textarea>
   </div>
 
-  <p id="ownerRemoveNote" class="biz-note" hidden>Before removing anything, I confirm with the business itself through the phone number or official Instagram shown on its Torilu page, not the number typed in this form, so nobody can remove a place that isn't theirs.</p>
+  <p id="ownerRemoveNote" class="biz-note" hidden>Before removing anything, I confirm with the business itself through its publicly listed phone number or official account, not the number typed in this form, so nobody can remove a place that isn't theirs.</p>
 
   <button type="submit" id="submitBtn" class="btn">
     <span id="btnText">Send</span>

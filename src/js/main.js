@@ -801,13 +801,7 @@ function initArticleListen() {
 }
 
 function buildShareUrl(section, item) {
-  const isEn = window.SITE_LANG === "en";
-  const prefix = isEn ? "en/" : "";
-  const relPath =
-    isEn && item.detailUrlEn
-      ? item.detailUrlEn
-      : item.detailUrl || `${section}.html?q=${encodeURIComponent(itemTitle(item))}`;
-  return SITE_ORIGIN + prefix + relPath;
+  return new URL(placeHref(section, item), SITE_ORIGIN).href;
 }
 
 function buildShareText(section, item) {
@@ -1417,6 +1411,9 @@ function renderSection(section, typeFilter) {
 
   function renderGrid(announce = true) {
     const query = (searchInput?.value || "").trim();
+    // زر اللغة يحمل كلمة البحث معه، فلا تضيع عند التبديل
+    const langLink = document.querySelector(".lang-switch");
+    if (langLink) langLink.search = query ? "?q=" + encodeURIComponent(query) : "";
     if (announce !== false) ssSet(stateKey, JSON.stringify({ tags: Object.values(active), q: query }));
 
     // الاسم والوصف والتصنيفات باللغتين (رابط مشاركة إنجليزي ?q= يشتغل بالصفحة العربية)

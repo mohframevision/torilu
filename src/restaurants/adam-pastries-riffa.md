@@ -4,8 +4,8 @@ icon: 🥙
 desc: فرع الرفاع للبروستد والشاورما والمعجنات والبيتزا.
 title_en: Adam Pastries - Riffa Branch
 desc_en: Riffa branch for broasted chicken, shawarma, pastries and pizza.
-hours: "يومياً ٨ص - ١٢ص (الجمعة من ١٢ ظهراً)"
-hours_en: "Daily 8am - 12am (Friday from 12pm)"
+hours: "السبت - الخميس ٨ص - ١٢ص؛ الجمعة ١٢م - ١٢ص"
+hours_en: "Sat - Thu 8am - 12am; Fri 12pm - 12am"
 categories:
   - معجنات
   - شاورما
@@ -34,8 +34,8 @@ menuItems:
   - name: "لحم بالجبن"
     name_en: "Meat With Cheese"
     price: "0.900 BD"
-  - name: "لحم بالمعجون"
-    name_en: "Meat With Paste"
+  - name: "لحم بالعجين"
+    name_en: "Meat Pastry"
     price: "0.800 BD"
   - name: "جبن"
     name_en: "Cheese"
@@ -50,7 +50,7 @@ menuItems:
     name_en: "Spinach"
     price: "0.800 BD"
   - name: "فلافل لبنة"
-    name_en: "Falafil Labna"
+    name_en: "Falafel Labna"
     price: "0.900 BD"
   - name: "مكس معجنات ١٢ حبة (ميني)"
     name_en: "Mix 12 Pcs Pastries"

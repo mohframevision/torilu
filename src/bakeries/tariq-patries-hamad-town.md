@@ -2,7 +2,7 @@
 title: "حلويات طارق"
 icon: 🥐
 desc: "معجنات في مدينة حمد."
-title_en: "Tariq Patries"
+title_en: "Tariq Pastries"
 desc_en: "A pastry shop in Hamad Town."
 hours: "السبت - الخميس ٨ص - ١٠م؛ الجمعة ٩:٣٠ص - ١٠م"
 hours_en: "Sat - Thu 8am - 10pm; Fri 9:30am - 10pm"

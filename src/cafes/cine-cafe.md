@@ -3,7 +3,7 @@ title: "سيني كافيه"
 icon: "☕"
 desc: "سيني كافيه: كافيه في المنطقة الدبلوماسية، البحرين."
 title_en: "Cine Cafe"
-desc_en: "Cine Cafe: cafe in Diplomatic Area, Bahrain."
+desc_en: "Cine Cafe: cafe in the Diplomatic Area, Bahrain."
 categories:
   - المنطقة الدبلوماسية
 dateAdded: 2026-10-21

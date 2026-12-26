@@ -1,5 +1,5 @@
 ---
-title: "يمي ليشيز"
+title: "يمي ديليشيز"
 icon: 🥖
 desc: "مخبز في المحرق."
 title_en: "Yummy Delicious"

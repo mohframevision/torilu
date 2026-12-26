@@ -4,7 +4,7 @@ icon: 🏛️
 desc: An archaeological site over 4,000 years old, former capital of the ancient Dilmun civilization, and a UNESCO World Heritage Site.
 langSwitchUrl: "/places/bahrain-fort.html"
 image: /assets/uploads/ondrej-bocek-hEPkfOY7ibY-unsplash.jpg
-imageCredit: "Ondřej Boček · Unsplash"
+imageCredit: "Ondřej Boček · Unsplash License"
 imageCreditUrl: "https://unsplash.com/photos/hEPkfOY7ibY"
 ---
 
@@ -21,7 +21,7 @@ The site museum opened in 2008. Its 5 halls run in chronological order through t
 ## Practical Information
 
 - **Location**: Northern coast of Bahrain island, about 6 km from Manama
-- **Hours**: Fort daily 8am–6pm, Museum 8am–6pm (closed Mondays)
+- **Hours**: Fort daily 8am–8pm, Museum 8am–6pm (closed Mondays)
 
 ## Getting There
 

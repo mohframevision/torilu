@@ -2,7 +2,7 @@
 title: "دربي كافيه - القضيبية"
 icon: ☕
 desc: "كافيه في القضيبية."
-title_en: "Derby Caf - Al Qudaibiya"
+title_en: "Derby Cafe - Al Qudaibiya"
 desc_en: "A cafe in Al Qudaibiya."
 hours: "يومياً ٢٤ ساعة"
 hours_en: "Open 24 hours"

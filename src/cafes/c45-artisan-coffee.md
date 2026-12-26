@@ -4,8 +4,8 @@ icon: "☕"
 desc: كافيه قهوة مختصة في مجمع العالي بالسيف.
 title_en: C45 Artisan Coffee
 desc_en: A specialty coffee cafe in Al Aali Mall, Seef.
-hours: "يومياً ٨ص - ١٠م (الخميس والجمعة لين ١١م)"
-hours_en: "Daily 8am - 10pm (Thu & Fri until 11pm)"
+hours: "السبت - الأربعاء ٨ص - ١٠م؛ الخميس - الجمعة ٨ص - ١١م"
+hours_en: "Sat - Wed 8am - 10pm; Thu - Fri 8am - 11pm"
 categories:
   - قهوة مختصة
   - السيف

@@ -2,7 +2,7 @@
 title: "كوفي شوب إكسترا"
 icon: 🍽️
 desc: "مطعم في الحورة."
-title_en: "EXTRA COFFE SHOP"
+title_en: "Extra Coffee Shop"
 desc_en: "A restaurant in Al Hoora."
 categories:
   - الحورة

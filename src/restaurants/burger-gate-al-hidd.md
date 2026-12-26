@@ -1,5 +1,5 @@
 ---
-title: "بوابة البرجرالحد"
+title: "بوابة البرجر - الحد"
 icon: 🥪
 desc: "وجبات سريعة في الحد."
 title_en: "Burger Gate"

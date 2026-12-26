@@ -1,9 +1,9 @@
 ---
 title: جكييس
 icon: 🍽️
-desc: شاحنة طعام (فود ترك) بمنطقة سار، تقدّم أطباق الحمص المميزة، الهريس، الكبة، والسمبوسة، مع حلويات شرقية زي القيمات والقطايف.
+desc: شاحنة طعام (فود ترك) بمنطقة سار، تقدّم أطباق الحمص المميزة، الهريس، الكبة، والسمبوسة، مع حلويات شرقية زي اللقيمات والقطايف.
 title_en: Chickpeas
-desc_en: A food truck in Saar serving signature chickpeas dishes, harees, kebba, and sambosa, plus Middle Eastern desserts like luqaimat and qatayef.
+desc_en: A food truck in Saar serving signature chickpea dishes, harees, kebba, and sambosa, plus Middle Eastern desserts like luqaimat and qatayef.
 hours: "٥:٣٠م - ١١:٣٠م"
 hours_en: "5:30pm - 11:30pm"
 categories:
@@ -31,7 +31,7 @@ menuItems:
     name_en: "Kebba (Lahm)"
     price: "2.000 BD"
   - name: "كبة تكة"
-    name_en: "Kebba Tika"
+    name_en: "Kebba Tikka"
     price: "2.500 BD"
   - name: "كباب بحريني"
     name_en: "Kabab Bahraini"

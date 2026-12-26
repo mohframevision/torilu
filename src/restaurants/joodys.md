@@ -6,8 +6,8 @@ title_en: Joody's
 desc_en: Sandwiches and fast food — "Eat good, feel jood." Offers delivery and a varied menu.
 verified: true
 liked: true
-hours: "٦:١٥ص - ١١:١٥ص، ٥م - ١١:٣٠م (الجمعة والسبت ٧ - ١١ص، ٥م - ١٢ص)"
-hours_en: "6:15am - 11:15am, 5pm - 11:30pm (Fri & Sat 7 - 11am, 5pm - 12am)"
+hours: "الأحد - الخميس ٦:١٥ص - ١١:١٥ص و٥م - ١١:٣٠م؛ الجمعة - السبت ٧ص - ١١ص و٥م - ١٢ص"
+hours_en: "Sun - Thu 6:15am - 11:15am & 5pm - 11:30pm; Fri - Sat 7am - 11am & 5pm - 12am"
 categories:
   - سندويشات
   - وجبات سريعة
@@ -44,7 +44,7 @@ menuItems:
     name_en: "Falafel with Fries"
     price: "0.350 BD"
   - name: "مكس فول فلافل باذنجان"
-    name_en: "Mix Full Falafel Eggplant"
+    name_en: "Mix Ful, Falafel & Eggplant"
     price: "0.450 BD"
   - name: "سندويش كبدة"
     name_en: "Beef Liver Sandwich"
@@ -86,7 +86,7 @@ menuItems:
     name_en: "Twister Sandwich"
     price: "0.900 BD"
   - name: "دجاج فاهيتا"
-    name_en: "Chicken Fahita"
+    name_en: "Chicken Fajita"
     price: "0.600 BD"
   - name: "حواوشي"
     name_en: "Hawawshi"
@@ -109,7 +109,7 @@ menuItems:
   - name: "برجر دجاج فرش"
     name_en: "Fresh Chicken Burger"
     price: "1.000 BD"
-  - name: "ساندويش زنجر"
+  - name: "سندويش زنجر"
     name_en: "Zinger Sandwich"
     price: "0.900 BD"
   - name: "وجبة برجر لحم فرش"

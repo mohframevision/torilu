@@ -65,7 +65,7 @@ module.exports = [
     languageOptions: { globals: { initRandomPicker: "readonly" } },
   },
   {
-    files: ["src/js/picker.js", "src/js/search.js", "src/js/home.js"],
+    files: ["src/js/picker.js", "src/js/search.js", "src/js/home.js", "src/js/map.js"],
     languageOptions: {
       globals: Object.fromEntries(
         ["t", "countText", "itemTitle", "sectionLabel", "sfx", "tagLabel", "LINK_META", "buildActionsHtml", "wireItemActions", "showToast", "nearestBranch", "lsGet", "lsSet", "TOGGLE_ICON_SVG", "ICON_SVG", "initSearchSuggestions", "placeHref", "itemDesc", "itemHours", "escapeHtml", "titleHtml", "safeUrl"].map((n) => [n, "readonly"])

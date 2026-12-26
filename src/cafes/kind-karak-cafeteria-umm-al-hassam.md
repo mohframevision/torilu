@@ -2,7 +2,7 @@
 title: "ملك الكرك"
 icon: ☕
 desc: "كافيه في أم الحصم."
-title_en: "Kind Karak Cafeteria"
+title_en: "King Karak Cafeteria"
 desc_en: "A cafe in Umm Al Hassam."
 hours: "يومياً ٥ص - ١ص"
 hours_en: "Daily 5am - 1am"

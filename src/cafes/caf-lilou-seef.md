@@ -2,7 +2,7 @@
 title: "ليلو كافي السيف"
 icon: ☕
 desc: "كافيه في السيف."
-title_en: "Caf Lilou"
+title_en: "Café Lilou"
 desc_en: "A cafe in Seef."
 categories:
   - السيف

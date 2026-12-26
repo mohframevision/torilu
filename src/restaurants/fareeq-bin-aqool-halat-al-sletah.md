@@ -2,7 +2,7 @@
 title: "مطعم فريج بن عاقول - المحرق"
 icon: 🍽️
 desc: "مطعم في المحرق."
-title_en: "Fareeq Bin Aqool - Muharraq"
+title_en: "Fareej Bin Aqool - Muharraq"
 desc_en: "A restaurant in Muharraq."
 hours: "يومياً ٦ص - ١١م"
 hours_en: "Daily 6am - 11pm"

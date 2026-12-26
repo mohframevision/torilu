@@ -2,7 +2,7 @@
 title: "بلاك دروب"
 icon: ☕
 desc: "كافيه في المنامة."
-title_en: "Black Drop Caff"
+title_en: "Black Drop Caffé"
 desc_en: "A cafe in Manama."
 hours: "يومياً ٧ص - ١ص"
 hours_en: "Daily 7am - 1am"

@@ -23,7 +23,9 @@ exports.render = function (data) {
   // محلات السيارات تُعرض في صفحات أنواعها (غسيل، كراج…) لا في car-shops.html: رابط البحث يذهب إليها (placeHref في main.js)
   for (const item of out["car-shops"]?.items || []) {
     const type = data.carShopTypes.find((x) => (item.tags || []).includes(x.label));
-    if (type) item.page = `car-shops/${type.slug}.html`;
+    // محل بلا نوع معروف لا يظهر في أي صفحة: نوقف البناء بدل أن يختفي بصمت
+    if (!type) throw new Error(`محل سيارات بلا صفحة نوع: ${item.title}. أضف له تصنيفاً من src/_data/carShopTypes.js`);
+    item.page = `car-shops/${type.slug}.html`;
   }
 
   return (

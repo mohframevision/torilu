@@ -2,7 +2,7 @@
 title: "كافيه أناج"
 icon: ☕
 desc: "كافيه في الرفاع."
-title_en: "ANAJ Caf"
+title_en: "ANAJ Café"
 desc_en: "A cafe in Riffa."
 categories:
   - الرفاع

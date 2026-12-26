@@ -3,7 +3,7 @@ title: "جكن تايم - سار"
 icon: 🍔
 desc: "كافتيريا برجر ودجاج في سار، بإدارة بحرينية ومع توصيل. لها فروع في بوري والعكر والمعامير وعراد."
 title_en: "Chicken Time - Saar"
-desc_en: "A burger and chicken cafeteria in Saar, Bahraini-run, with delivery. It has branches in Buri, Al Akr, Al Maamir and Arad."
+desc_en: "A burger and chicken cafeteria in Saar, Bahraini-run, with delivery. It has branches in Buri, Al Eker, Ma'ameer and Arad."
 categories:
   - سار
   - برجر

@@ -3,7 +3,7 @@ title: "ويفز"
 icon: 🍽️
 desc: "مطعم في المنطقة الدبلوماسية."
 title_en: "Waves"
-desc_en: "A restaurant in Diplomatic Area."
+desc_en: "A restaurant in the Diplomatic Area."
 nameTranslated: true
 categories:
   - المنطقة الدبلوماسية

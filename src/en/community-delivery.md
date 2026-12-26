@@ -35,6 +35,6 @@ langSwitchUrl: "/community-delivery.html"
 </div>
 
 <h2>Why do we show it?</h2>
-<p>Because the idea helps both customers and young people in Bahrain. The founder owns the restaurant Five Spoon, which takes part in the initiative.</p>
+<p>Because the idea helps both customers and young people in Bahrain. The founder owns the restaurant Five Spoons, which takes part in the initiative.</p>
 <p class="dd-muted">Last reviewed: 27 November 2026.</p>
 </article>

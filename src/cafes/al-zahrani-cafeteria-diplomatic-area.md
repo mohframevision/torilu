@@ -3,7 +3,7 @@ title: "كافتيريا الزهراني"
 icon: ☕
 desc: "كافيه في المنطقة الدبلوماسية."
 title_en: "Al Zahrani Cafeteria"
-desc_en: "A cafe in Diplomatic Area."
+desc_en: "A cafe in the Diplomatic Area."
 hours: "يومياً ٧ص - ١٢ص"
 hours_en: "Daily 7am - 12am"
 categories:

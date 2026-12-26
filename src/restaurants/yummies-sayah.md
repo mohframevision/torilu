@@ -1,7 +1,7 @@
 ---
-title: Yummies - فرع الساية
+title: Yummies - فرع السايه
 icon: "🍽️"
-desc: فرع الساية، مع طلب أونلاين عبر الموقع الرسمي.
+desc: فرع السايه، مع طلب أونلاين عبر الموقع الرسمي.
 title_en: Yummies - Al Sayah Branch
 desc_en: Al Sayah branch, with online ordering through the official website.
 hours: "يومياً ١ظ - ١١:٣٠م"
@@ -20,7 +20,7 @@ links:
 lat: 26.2409498
 lng: 50.5778048
 menuItems:
-  - name: "وجبة تويز راب"
+  - name: "وجبة توينز راب"
     name_en: "Twins Wrap Meal"
     price: "2.300 BD"
   - name: "وجبة هالبينو سماش"

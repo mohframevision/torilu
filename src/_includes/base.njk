@@ -245,7 +245,7 @@
 
   {# شريط سفلي بستايل التطبيقات — يظهر بنفس نقطة الكسر اللي يتحول فيها الهيدر
      لقائمة همبرغر (1200px)، ويكرر نفس وجهات أيقونات الهيدر (لا صفحات جديدة) #}
-  <nav class="bottom-nav" data-nosnippet aria-label="{{ t.nav_home }}">
+  <nav class="bottom-nav" data-nosnippet aria-label="{{ 'Quick navigation' if lang == 'en' else 'تنقّل سريع' }}">
     <a href="{{ (('/en/index.html' if lang == 'en' else '/index.html')) | url }}"{% if navActive == "home" %} class="active" aria-current="page"{% endif %}>
       <span class="bottom-nav-icon">{{ icon("home", 22) }}</span><span>{{ t.nav_home }}</span>
     </a>

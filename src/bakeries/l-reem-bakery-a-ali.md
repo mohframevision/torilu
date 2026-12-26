@@ -4,8 +4,8 @@ icon: 🥖
 desc: "مخبز في سلماباد."
 title_en: "L Reem Bakery"
 desc_en: "A bakery in Salmabad."
-hours: "يومياً ٦ص - ١٢ص (الأحد إلى ١ص)"
-hours_en: "Daily 6am - 12am (Sun until 1am)"
+hours: "الاثنين - السبت ٦ص - ١٢ص؛ الأحد ٦ص - ١ص"
+hours_en: "Mon - Sat 6am - 12am; Sun 6am - 1am"
 categories:
   - سلماباد
 dateAdded: 2026-11-10

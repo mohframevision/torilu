@@ -4,8 +4,8 @@ icon: "🥪"
 desc: سندويشات وعصائر بمنطقة جد علي.
 title_en: Sandwichat Al Karama
 desc_en: Sandwiches and juices in Jid Ali.
-hours: "٦:٣٠ص - ١ظ، ٥م - ٢ص (الجمعة والسبت ٨ - ١١:٣٠ص، ٥م - ٢:٣٠ص)"
-hours_en: "6:30am - 1pm, 5pm - 2am (Fri & Sat 8 - 11:30am, 5pm - 2:30am)"
+hours: "الأحد - الخميس ٦:٣٠ص - ١م و٥م - ٢ص؛ الجمعة - السبت ٨ص - ١١:٣٠ص و٥م - ٢:٣٠ص"
+hours_en: "Sun - Thu 6:30am - 1pm & 5pm - 2am; Fri - Sat 8am - 11:30am & 5pm - 2:30am"
 categories:
   - سندويشات
   - برجر
@@ -28,10 +28,10 @@ menuItems:
   - name: "الأجبان"
     name_en: "Cheese Sandwich"
     price: "0.470 BD"
-  - name: "جبنة ساجاك"
-    name_en: "Sajak with Cheese"
+  - name: "سجق بالجبنة"
+    name_en: "Sausage with Cheese"
     price: "0.600 BD"
-  - name: "قيمه"
+  - name: "قيمة"
     name_en: "Qeema"
     price: "0.540 BD"
   - name: "فلافل"
@@ -160,7 +160,7 @@ menuItems:
   - name: "برجر المشروم"
     name_en: "Mushroom Burger"
     price: "1.540 BD"
-  - name: "فلية دجاج"
+  - name: "فيليه دجاج"
     name_en: "Chicken Fillet Burger"
     price: "1.070 BD"
   - name: "خاص كرامة"
@@ -187,7 +187,7 @@ menuItems:
   - name: "١٢ قطعة بروستد"
     name_en: "Broasted Chicken (12 pcs)"
     price: "6.200 BD"
-  - name: "اسافين البطاطس"
+  - name: "أسافين البطاطس"
     name_en: "Potato Wedges"
     price: "1.000 BD"
   - name: "البطاطس المقلية"
@@ -238,8 +238,8 @@ menuItems:
   - name: "50x50 (مانجو وأفوكادو)"
     name_en: "50x50 (Mango & Avocado)"
     price: "1.670 BD"
-  - name: "Awarkhalb (فراولة وكريمة)"
-    name_en: "Awarkhalb (Strawberry & Cream)"
+  - name: "عوار قلب (فراولة وكريمة)"
+    name_en: "Awar Qalb (Strawberry & Cream)"
     price: "1.130 BD"
   - name: "فحفهينا"
     name_en: "Fahfhina"

@@ -3,7 +3,7 @@ title: "لا موزاييك"
 icon: 🍽️
 desc: "مطعم في المنطقة الدبلوماسية."
 title_en: "La Mosaique"
-desc_en: "A restaurant in Diplomatic Area."
+desc_en: "A restaurant in the Diplomatic Area."
 nameTranslated: true
 categories:
   - المنطقة الدبلوماسية

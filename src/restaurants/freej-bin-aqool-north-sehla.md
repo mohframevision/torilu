@@ -2,7 +2,7 @@
 title: "فريج بن عاقول - القدم"
 icon: 🍽️
 desc: "مطعم في القدم."
-title_en: "Freej Bin Aqool - Al Qadam"
+title_en: "Fareej Bin Aqool - Al Qadam"
 desc_en: "A restaurant in Al Qadam."
 hours: "يومياً ٦ص - ١١م"
 hours_en: "Daily 6am - 11pm"

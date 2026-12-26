@@ -1,7 +1,7 @@
 ---
 title: "مطعم كوجو - زايد"
 icon: "🍽️"
-desc: "مطعم كوجو الياباني: سوشي وماكي ونيغيري وساشيمي، وتيبانياكي ونودلز ورز مقلي فرع مدينة زايد."
+desc: "مطعم كوجو الياباني: سوشي وماكي ونيغيري وساشيمي، وتيبانياكي ونودلز ورز مقلي. فرع مدينة زايد."
 title_en: "Kojo Restaurant - Zayed"
 desc_en: "Kojo Japanese restaurant: sushi, maki, nigiri and sashimi, plus teppanyaki, noodles and fried rice. Zayed Town branch."
 categories:
@@ -424,7 +424,7 @@ menuItems:
     name_en: "Sweet Glazed Chicken"
     price: "7.900 BD"
   - name: "نودلز دجاج بصوص حلو"
-    name_en: "Sweet Glazed chicken Noodles"
+    name_en: "Sweet Glazed Chicken Noodles"
     price: "7.500 BD"
   - name: "نودلز لحم بصوص حلو"
     name_en: "Sweet Glazed Beef Noodles"
@@ -436,7 +436,7 @@ menuItems:
     name_en: "Miso Beef"
     price: "9.500 BD"
   - name: "نودلز دجاج ميسو"
-    name_en: "Miso chicken Noodles"
+    name_en: "Miso Chicken Noodles"
     price: "7.500 BD"
   - name: "نودلز لحم ميسو"
     name_en: "Miso Beef Noodles"
