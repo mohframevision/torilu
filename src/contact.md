@@ -37,6 +37,7 @@ langSwitchUrl: "/en/contact.html"
 <option value="إبلاغ عن معلومة خاطئة">إبلاغ عن معلومة خاطئة</option>
 <option value="تصحيح معلومات محل">تصحيح معلومات محل</option>
 <option value="إزالة محل من توريلو">إزالة محل من توريلو</option>
+<option value="تطبيق الأثر">تطبيق الأثر</option>
 <option value="طلب منيو مصمَّم">طلب منيو مصمَّم</option></select>
   </div>
 

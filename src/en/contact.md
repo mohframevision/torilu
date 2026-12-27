@@ -38,6 +38,7 @@ langSwitchUrl: "/contact.html"
 <option value="Report incorrect info">Report incorrect info</option>
 <option value="Correct a place's info">Correct a place's info</option>
 <option value="Remove a place from Torilu">Remove a place from Torilu</option>
+<option value="The Athar app">The Athar app</option>
 <option value="Designed menu request">Designed menu request</option></select>
   </div>
 

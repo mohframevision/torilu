@@ -194,6 +194,8 @@ function initContactForm() {
   const params = new URLSearchParams(location.search);
   // ‎?owner=correct|remove‎ من زرّي «محلك في توريلو؟» بصفحة business (مع ‎?report=‎ إن جاء من صفحة مكان)،
   // و‎?owner=menu&items=60&v=both&photos=1‎ من حاسبة «كم يكلّف منيو محلك؟» (js/menu-price.js)
+  // ‎?app=athar‎ من تطبيق الأثر وصفحة مشروع 100
+  if (params.get("app") === "athar") form.querySelector('[name="request_type"]').value = document.documentElement.lang === "en" ? "The Athar app" : "تطبيق الأثر";
   const reportItem = params.get("report");
   const owner = ["correct", "remove", "menu"].includes(params.get("owner")) ? params.get("owner") : "";
   if (reportItem || owner) {

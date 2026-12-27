@@ -29,6 +29,14 @@ Kashkool is a separate Windows program that you download from the [Project 100 p
 - Adding a map sends the place's name to OpenStreetMap, and asks torilu.com for the address of the map service.
 - Adding a link visits that site once, to get its title and picture.
 
+## The Athar app
+
+Athar is a music player for Android and Windows that you download from the [Project 100 page]({{ '/en/100.html' | url }}). It reads the audio files on your device to list and play them, and does not send your songs or playlists to anyone. It uses the internet in these cases:
+
+- Once a day at most it asks torilu.com for the newest version. Turn it off in the settings, with the switch about new versions.
+- It downloads a new version from GitHub when you ask for it, so GitHub's servers see that request. The same is true of downloads from the Project 100 page.
+- On Windows, the app keeps Microsoft's WebView2 component from connecting by itself. Windows updates that component separately.
+
 ## What is stored in your browser
 
 Your preferences, such as theme, favorites, recent searches and site sounds on/off, are stored only in your browser storage and are never sent anywhere. Your browser also keeps a copy of the pages you visited so they open offline. You can delete them at any time by clearing this site's data in your browser settings.

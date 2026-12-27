@@ -19,13 +19,18 @@
   <div class="d-head"><h2>{{ p.appsTitle }}</h2></div>
   {% for app in project100.apps %}
   {% set a = app[lang] %}
-  <article class="p100-app">
+  <article class="p100-app"{% if app.id %} id="{{ app.id }}"{% endif %}>
     <div class="p100-app-text">
       <p class="p100-meta"><b>{{ "00" if loop.index < 10 else "0" }}{{ loop.index }}</b><span>{{ a.status }}</span><span>{{ a.platform }}</span>{% if a.version %}<span>{{ a.version }}</span>{% endif %}</p>
       <h3>{{ a.name }}</h3>
       <p>{{ a.desc }}</p>
       <ul>{% for point in a.points %}<li>{{ point }}</li>{% endfor %}</ul>
-      {% if app.download %}
+      {% if app.downloads %}
+      <p class="p100-get">{% for d in app.downloads %}
+        <a class="btn" href="{{ d.url }}" rel="noopener noreferrer">{{ d[lang] }}</a>{% endfor %}
+      </p>
+      <ul class="p100-notes">{% for n in a.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% elif app.download %}
       <p class="p100-get">
         <a class="btn" href="{{ app.download }}" rel="noopener noreferrer">{{ p.dl }}</a>
         <a class="btn secondary" href="{{ app.code }}" target="_blank" rel="noopener noreferrer">{{ p.codeBtn }}</a>
@@ -42,6 +47,12 @@
     <span class="p100-video-cap">{{ p.videoCap }}</span>
   </a>
   <script src="{{ '/js/p100-video.js' | url }}" defer></script>
+  {% endif %}
+  {% if a.help %}
+  <div class="p100-more">
+    {% for h in a.help %}<details><summary>{{ h[0] }}</summary><ul>{% for n in h[1] %}<li>{{ n }}</li>{% endfor %}</ul></details>
+    {% endfor %}<p>{{ a.report[0] }} <a href="{{ (('/en' if lang == 'en' else '') + '/contact.html?app=athar') | url }}">{{ a.report[1] }}</a>.</p>
+  </div>
   {% endif %}
   {% if a.made %}
   <div class="p100-more">

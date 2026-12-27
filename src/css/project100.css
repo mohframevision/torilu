@@ -70,6 +70,10 @@
   align-items: center;
   gap: 40px;
 }
+.p100-more + .p100-app {
+  margin-top: 88px;
+  scroll-margin-top: calc(var(--header-h, 64px) + 16px);
+}
 .p100-app img {
   display: block;
   width: 100%;
@@ -308,5 +312,8 @@
   }
   [dir="rtl"] .p100-app img {
     object-position: 14% 50%;
+  }
+  #athar img {
+    object-position: 100% 50%;
   }
 }

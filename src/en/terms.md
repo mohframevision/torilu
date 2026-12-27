@@ -29,6 +29,10 @@ The site's content (text and design) is licensed under [CC BY-NC-SA 4.0](https:/
 
 Exceptions: place data taken from OpenStreetMap is under the ODbL (© OpenStreetMap contributors), each photo is under the license shown with it, and menus and logos belong to their places.
 
+## The apps
+
+The [Project 100]({{ '/en/100.html' | url }}) apps are free and offered as they are, with no guarantee that they are free of mistakes. Keep a backup of anything that matters to you. Kashkool's licence is written with its code. Athar is free to use, and its code is not published.
+
 ## Suggesting additions
 
 Any restaurant, store, or place you suggest adding via the [contact page]({{ '/en/contact.html' | url }}) is reviewed before publishing, and we reserve the right to accept, reject, or edit it without giving reasons.
