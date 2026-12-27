@@ -1,0 +1,21 @@
+{
+ "phone": {
+  "code": 10101,
+  "version": "1.1.1",
+  "url": "https://github.com/mohframevision/torilu/releases/download/athar-1.1.1/Athar-1.1.1.apk",
+  "size": 2772026,
+  "sha256": "ca8131f5828ad7055d687ca79a576a32dc356cb1e3a5b57eda5e7dc5836d670f"
+ },
+ "pc": {
+  "version": "1.1.1",
+  "url": "https://github.com/mohframevision/torilu/releases/download/athar-1.1.1/Athar-Setup-1.1.1.exe",
+  "size": 46443008,
+  "sha256": "29578f0e7ceffda37421c9874d3a4b6375f96e1aab8299ec03e0b5dae99696c7",
+  "sig": "MEUCIQCRSN9wtyw7XRamg8fZovkPGqpzSaKxGu9nsYpfaCD/HQIgYbGdZvdOyiqjAD04VwBSVOfcL1jw+BrbNsbR1ldTK34="
+ },
+ "new": [
+  "يستأنف الهاتف التشغيل من السماعة بالطريقة التي تشترطها إصدارات أندرويد الحديثة.",
+  "تظهر مكتبة الحاسوب كاملة وإن كان فيها ملف تالف أو اسم يبدأ برقم عربي.",
+  "لا يتصل مكوّن العرض في نسخة الحاسوب بالإنترنت من تلقاء نفسه."
+ ]
+}
