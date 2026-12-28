@@ -1,5 +1,5 @@
 ---
-title: "باجة و مشويات الستينات"
+title: "باجة ومشويات الستينات"
 icon: 🍽️
 desc: "مطعم في جدحفص."
 title_en: "Pacha and barbecue of the Sixties"

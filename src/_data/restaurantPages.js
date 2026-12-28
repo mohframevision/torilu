@@ -49,7 +49,7 @@ module.exports = () => {
           : `أماكن ${tag} في البحرين${near.length ? `، منها في ${near.join(" و")}` : ""}. موقع كل مكان على الخريطة، مع الساعات والرقم حيث تتوفر.`,
         description_en: isArea
           ? `A guide to restaurants in ${en}, Bahrain${near.length ? `: ${nearEn.join(", ")} and more` : ""}. Each one is on the map, with hours and phone where available.`
-          : `Places serving ${en.toLowerCase()} in Bahrain${near.length ? `, including ${nearEn.join(", ")}` : ""}. Each one is on the map, with hours and phone where available.`,
+          : `Places serving ${en === "Burger" ? "burgers" : en.toLowerCase()} in Bahrain${near.length ? `, including some in ${nearEn.join(", ").replace(/, ([^,]*)$/, " and $1")}` : ""}. Each one is on the map, with hours and phone where available.`,
       };
     });
 };

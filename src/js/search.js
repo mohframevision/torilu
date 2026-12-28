@@ -96,7 +96,7 @@
     const heads = { menu: t("search_in_menu"), place: t("search_places_head"), more: t("search_more_head") };
     if (tab !== "all") {
       const rows = groups[tab];
-      list.innerHTML = `<section class="search-group">${rows.slice(0, shown).map(rowHtml).join("")}${rows.length > shown ? `<button type="button" class="link-btn search-more" data-more>${t("search_show_all")} (${num(rows.length)})</button>` : ""}</section>`;
+      list.innerHTML = `<section class="search-group">${rows.slice(0, shown).map(rowHtml).join("")}${rows.length > shown ? `<button type="button" class="link-btn search-more" data-more>${t("filters_show_more")} (${num(rows.length - shown)})</button>` : ""}</section>`;
       return;
     }
     const keep = want.near || want.cheap; // ترتيب اختاره الزائر: لا نبدّله

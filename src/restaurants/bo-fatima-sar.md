@@ -3,7 +3,7 @@ title: "بو فاطمة"
 icon: 🍽️
 desc: "مطعم في سار."
 title_en: "Bo Fatima"
-desc_en: "A restaurant in Sar."
+desc_en: "A restaurant in Saar."
 nameTranslated: true
 categories:
   - سار

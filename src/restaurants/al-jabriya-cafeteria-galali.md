@@ -1,14 +1,14 @@
 ---
-title: "كافتيريا الجابرية - عراد"
+title: "كافتيريا الجابرية - قلالي"
 icon: 🥪
-desc: "وجبات سريعة في عراد."
-title_en: "Al Jabriya Cafeteria - Arad"
-desc_en: "Fast food in Arad."
+desc: "وجبات سريعة في قلالي."
+title_en: "Al Jabriya Cafeteria - Galali"
+desc_en: "Fast food in Galali."
 hours: "السبت - الخميس ١م - ١ص؛ الجمعة ٣م - ١ص"
 hours_en: "Sat - Thu 1pm - 1am; Fri 3pm - 1am"
 categories:
   - وجبات سريعة
-  - عراد
+  - قلالي
 dateAdded: 2026-11-10
 coords: 26.2722268, 50.651294
 links:

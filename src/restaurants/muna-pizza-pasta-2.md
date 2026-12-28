@@ -1,5 +1,5 @@
 ---
-title: "منى للبيتزا و الباستا"
+title: "منى للبيتزا والباستا"
 icon: 🍽️
 desc: "مطعم في سترة."
 title_en: "Muna Pizza & Pasta"

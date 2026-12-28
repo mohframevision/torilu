@@ -2,7 +2,7 @@
 title: "الدهريز"
 icon: 🍽️
 desc: "مطعم في الرفاع."
-title_en: "Aldahrez restaurant"
+title_en: "Aldahrez Restaurant"
 desc_en: "A restaurant in Riffa."
 categories:
   - الرفاع

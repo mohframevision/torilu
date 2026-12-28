@@ -3,7 +3,7 @@ title: "Raaw"
 icon: "☕"
 desc: "Raaw: كافيه في سار، البحرين."
 title_en: "Raaw"
-desc_en: "Raaw: cafe in Sar, Bahrain."
+desc_en: "Raaw: cafe in Saar, Bahrain."
 categories:
   - سار
 dateAdded: 2026-10-21

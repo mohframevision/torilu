@@ -1,11 +1,11 @@
 ---
-title: "دربي كافيه - المنامة"
+title: "دربي كافيه - سترة"
 icon: ☕
-desc: "كافيه في المنامة."
-title_en: "Derby Cafe - Manama"
-desc_en: "A cafe in Manama."
+desc: "كافيه في سترة بارك."
+title_en: "Derby Cafe - Sitra"
+desc_en: "A cafe in Sitra Park."
 categories:
-  - المنامة
+  - سترة
 dateAdded: 2026-11-10
 coords: 26.1783973, 50.5934346
 links:

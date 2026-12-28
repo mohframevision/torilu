@@ -15,7 +15,7 @@ langSwitchUrl: "/privacy-policy.html"
 
 ## Data we collect
 
-None. The site has no sign-in, runs no server of its own, uses no tracking or visitor analytics, and shows no ads. Every page comes from the site itself, and nothing about you is sent anywhere, except what you write yourself in the contact form, what you say if you use voice search, or what reaches YouTube if you play an embedded video.
+None. The site has no sign-in, runs no server of its own, uses no tracking or visitor analytics, and shows no ads. Every page comes from the site itself, and nothing about you is sent anywhere, except what you write yourself in the contact form, what you say if you use voice search, or what reaches YouTube if you play an embedded video. The site is hosted on GitHub Pages, so page requests, including your device's IP address, reach GitHub's servers.
 
 ## Contact form
 
@@ -43,7 +43,7 @@ Your preferences, such as theme, favorites, recent searches and site sounds on/o
 
 ## Location (optional)
 
-When you tap "Near me" yourself, your browser asks for your location so places can be sorted by distance. This is calculated on your device only; your location is not stored or sent anywhere.
+When you tap "Near me" yourself, or choose "Nearest to me" in "Pick for me", your browser asks for your location so places can be sorted by distance or picked from the nearest ones. This is calculated on your device only; your location is not stored or sent anywhere.
 
 ## Voice search (optional)
 
@@ -51,7 +51,7 @@ When you tap the microphone yourself, your browser turns your speech into text u
 
 ## Embedded video
 
-Some pages include a YouTube video in its privacy-enhanced mode (youtube-nocookie.com). It loads when you scroll to it or press its play button, and in this mode YouTube does not store information about your viewing unless you play the video.
+The Project 100 page includes a YouTube video in its privacy-enhanced mode (youtube-nocookie.com). It loads only when you press its play button.
 
 ## External links
 

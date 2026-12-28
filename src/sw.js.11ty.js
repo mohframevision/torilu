@@ -54,8 +54,8 @@ const OFFLINE_EN = BASE + "en/offline.html";
 /* الحد الأدنى فقط: صفحتا "بلا اتصال" والواجهة الأساسية. ما نخزّن كل صفحات
    الموقع مسبقاً — تسعون صفحة تعني تنزيلاً ثقيلاً على أول زيارة، ومحتوى
    يقدم بسرعة. الباقي يُخزَّن أثناء التصفح فعلياً */
-/* الرئيسية مضمّنة عمداً: عامل الخدمة لا يتحكّم بأول صفحة يفتحها الزائر
-   (يُثبَّت أثناءها) فلا تُخزَّن، والرئيسية أكثر صفحة يُرجع لها بلا اتصال */
+/* الرئيسية مضمّنة عمداً: أكثر صفحة يُرجع لها بلا اتصال. وأول صفحة يفتحها الزائر
+   تأتي قبل تثبيت عامل الخدمة، فيخزّنها activate بنفسه */
 ${body}
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -76,6 +76,12 @@ self.addEventListener("activate", (event) => {
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(purgeOldVersions)
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: "window" }))
+      .then((tabs) => caches.open(CACHE).then((cache) => Promise.all(
+        tabs
+          .filter((w) => !w.url.includes("/admin/"))
+          .map((w) => cache.add(new Request(w.url.split(/[?#]/)[0], { cache: "reload" })).catch(() => null))
+      )))
   );
 });
 

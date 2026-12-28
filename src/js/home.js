@@ -50,9 +50,9 @@
   const editionEl = document.getElementById("homeEdition");
   if (editionEl) editionEl.textContent = (isEn ? { morning: "Morning edition", noon: "Midday edition", evening: "Afternoon edition", night: "Night edition" } : { morning: "طبعة الصباح", noon: "طبعة الظهيرة", evening: "طبعة العصر", night: "طبعة الليل" })[slotKey];
 
-  // أزرار سريعة: وقت اليوم + كراج (حاجة مستعجلة بأي وقت)
+  // أزرار سريعة: وقت اليوم + غسيل سيارات (بأي وقت؛ لا كراج في الدليل بعد)
   // شكل «د»: كلمات بلا إيموجي (الإيموجي كان يعطي إحساساً طفولياً)
-  const chips = [...slot.chips, isEn ? "🔧 Garage" : "🔧 كراج"].map((c) => c.replace(/^\S+\s/, ""));
+  const chips = [...slot.chips, isEn ? "🚿 Car wash" : "🚿 غسيل سيارات"].map((c) => c.replace(/^\S+\s/, ""));
   chipsBox.innerHTML = chips.map((c) => `<a class="filter-chip" href="${searchUrl(c)}">${escapeHtml(c)}</a>`).join("");
 
   /* صندوق البحث: اقتراحات فورية من نفس محرّك صفحة البحث. كلمة تُكمَل (تفتح نتائجها) ثم أماكن (تفتح صفحتها).

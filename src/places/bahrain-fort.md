@@ -14,6 +14,8 @@ dateAdded: 2026-08-02
 lat: 26.2334276
 lng: 50.5192457
 langSwitchUrl: "/en/places/bahrain-fort.html"
+links:
+  maps: https://maps.app.goo.gl/jgtvKxwTCjbaq9Qb7
 image: /assets/uploads/ondrej-bocek-hEPkfOY7ibY-unsplash.jpg
 imageCredit: "Ondřej Boček · Unsplash License"
 imageCreditUrl: "https://unsplash.com/photos/hEPkfOY7ibY"

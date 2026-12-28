@@ -12,6 +12,8 @@ categories:
 lat: 26.2424826
 lng: 50.5267773
 langSwitchUrl: "/en/places/karbabad-beach.html"
+links:
+  maps: https://maps.app.goo.gl/ynCiWn1kEQo7wrXz7
 imageCredit: "© Mohamed"
 imageLicense: "CC BY 4.0"
 gallery:

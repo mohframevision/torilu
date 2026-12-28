@@ -2,7 +2,7 @@
 title: "مطعم كلافارا العائلي"
 icon: 🍽️
 desc: "مطعم في السلمانية."
-title_en: "Kalavara family restaurant"
+title_en: "Kalavara Family Restaurant"
 desc_en: "A restaurant in Al Salmaniya."
 hours: "يومياً ٧ص - ١١:٣٠م"
 hours_en: "Daily 7am - 11:30pm"

@@ -3,7 +3,7 @@ title: "بيستري جاينت"
 icon: 🥖
 desc: "مخبز في سار."
 title_en: "Pastary Giant"
-desc_en: "A bakery in Sar."
+desc_en: "A bakery in Saar."
 nameTranslated: true
 categories:
   - سار

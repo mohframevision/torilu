@@ -13,6 +13,8 @@ categories:
 lat: 26.2458146
 lng: 50.5847702
 langSwitchUrl: "/en/places/majma-al-avenues.html"
+links:
+  maps: https://maps.app.goo.gl/oJ7tan2ndcUaS9heA
 image: /assets/uploads/avenues.jpg
 imageCredit: "Droodkin"
 imageLicense: "CC BY-SA 4.0"

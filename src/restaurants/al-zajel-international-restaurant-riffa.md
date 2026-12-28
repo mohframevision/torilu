@@ -2,7 +2,7 @@
 title: "مطعم الزاجل الدولي"
 icon: 🍽️
 desc: "مطعم في الرفاع."
-title_en: "AL Zajel International Restaurant"
+title_en: "Al Zajel International Restaurant"
 desc_en: "A restaurant in Riffa."
 categories:
   - الرفاع

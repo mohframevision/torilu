@@ -1,5 +1,5 @@
 ---
-title: "الصمدي كافية و مطعم"
+title: "الصمدي كافية ومطعم"
 icon: ☕
 desc: "كافيه في طشان."
 title_en: "AlSamdi Cafe and resturant"

@@ -12,7 +12,7 @@ categories:
   - وجبات سريعة
   - مدينة حمد
 dateAdded: 2026-10-19
-coords: 26.1248289, 50.4973467
+coords: 26.1239716, 50.5030759
 links:
   website: ''
   phone: '17414211'

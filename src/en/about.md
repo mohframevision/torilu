@@ -17,7 +17,7 @@ langSwitchUrl: "/about.html"
 ## What will you find on Torilu?
 
 - **A guide to places:** cards with the location on the map, plus phone, hours and social accounts where available, and for some restaurants a **menu with prices**.
-- **Smart search:** search by place name, kind of food, or even the name of a dish inside a menu, and filter by area and category.
+- **Smart search:** search by place name, kind of food, or even the name of a dish inside a menu. On section pages you can filter places by area and category.
 - **"Pick for me":** if you can't decide where to eat, it chooses a place for you with a simple game.
 - **"Near me":** sorts places by how close they are to you (if you allow location, and we don't store it).
 - **Articles:** stories and guides about the community and its places, written with care.

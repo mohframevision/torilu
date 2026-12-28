@@ -1,5 +1,5 @@
 ---
-title: "مطعم و مشويات النعيم - عراد"
+title: "مطعم ومشويات النعيم - عراد"
 icon: 🍽️
 desc: "مطعم في عراد."
 title_en: "Al Naeem Restaurant & Grills - Arad"

@@ -12,7 +12,7 @@ categories:
   - وجبات سريعة
   - الرفاع
 dateAdded: 2026-10-19
-coords: 26.1319245, 50.5377269
+coords: 26.1293045, 50.5432415
 links:
   website: ''
   phone: '17660069'

@@ -1,8 +1,8 @@
 ---
-title: "جعفر ستيشن مدينة الشواء"
+title: "جعفر ستيشن"
 icon: 🍽️
 desc: "مطعم في طشان."
-title_en: "Barbeque Town Jafar Indome"
+title_en: "Jafar Station"
 desc_en: "A restaurant in Tashan."
 hours: "يومياً ١٢:٣٠م - ٢ص"
 hours_en: "Daily 12:30pm - 2am"

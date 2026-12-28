@@ -85,7 +85,7 @@ module.exports = {
   "دمستان": "Dumistan",
   "ديار المنامة": "Diyar Al Manama",
   "راس رمان": "Ras Rumman",
-  "سار": "Sar",
+  "سار": "Saar",
   "سترة": "Sitra",
   "سفالة": "Sufala",
   "سلماباد": "Salmabad",

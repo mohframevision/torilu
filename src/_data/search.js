@@ -251,6 +251,7 @@ module.exports = {
     ...near("سياحية", "تاريخي شاطئ"),
     ...near("طلعات", "شاطئ ترفيهي تنزه"),
     ...near("قرقفان سبيطي زبيدي بياح", "سمك صافي هامور شعري"),
+    ...near("zubaidi", "fish سمك"),
     ...near("كص", "شاورما"),
     ...near("شربت", "شراب"),
     ...near("محمر برنيوش", "صافي شعري سمك"),
@@ -290,10 +291,10 @@ module.exports = {
     "حلاق حلاقة كوافير barber صيدلية pharmacy مصبغة مكوجي laundry بنشر بنچر تواير تاير كفرات إطارات بطارية بطاريات خياط tailor عبايات عباية " +
     "احذية حذاء جوتي نعال shoes سجاد زوالي carpet carpets ذهب سياكل سيكل bicycle سطحة بوفيه buffet شاليه شاليهات استراحة فندق فنادق سينما " +
     "مستشفى hospital عيادة clinic دكتور doctor أسنان dentist dental بنك bank صراف atm petrol بنزين gym مسبح pool ملوخية كسكس couscous طاجين منسف مسكوف سحلب " +
-    "boba بوبا طابعة printer ايفون iphone وظائف jobs الدراز diraz باربار barbar شهركان دلمونيا dilmunia نيبالي nepali"
+    "pork خنزير boba بوبا طابعة printer ايفون iphone وظائف jobs الدراز diraz باربار barbar شهركان دلمونيا dilmunia نيبالي nepali"
   ).split(" "),
-  popular: ["شاورما", "كرك", "مشاوي", "برجر", "قهوة مختصة", "مندي", "كراج", "حلويات"],
-  popular_en: ["Shawarma", "Karak", "Grills", "Burger", "Specialty coffee", "Mandi", "Garage", "Desserts"],
+  popular: ["شاورما", "كرك", "مشاوي", "برجر", "قهوة مختصة", "مندي", "غسيل سيارات", "حلويات"],
+  popular_en: ["Shawarma", "Karak", "Grills", "Burger", "Specialty coffee", "Mandi", "Car wash", "Desserts"],
   // كلمات لها نتائج فعلاً (تصنيفات موجودة بالموقع) — مثال يرجع فاضي يحبط بدل ما يعلّم
   try: ["فطور", "مطعم عائلي", "رخيص", "مأكولات بحرية", "بحريني"],
   try_en: ["Breakfast", "Family restaurant", "Cheap", "Seafood", "Bahraini"],

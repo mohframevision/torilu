@@ -1,12 +1,13 @@
 ---
 title: "أكيد كافيه"
 icon: ☕
-desc: "كافيه في البحرين."
+desc: "كافيه في سترة."
 title_en: "Akeed Cafe"
-desc_en: "A cafe in Bahrain."
+desc_en: "A cafe in Sitra."
 hours: "يومياً ٢٤ ساعة"
 hours_en: "Open 24 hours"
-categories: []
+categories:
+  - سترة
 dateAdded: 2026-11-10
 coords: 26.1518225, 50.6127423
 links:

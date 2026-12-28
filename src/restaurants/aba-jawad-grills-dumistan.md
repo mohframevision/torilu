@@ -2,7 +2,7 @@
 title: "مطعم بابا جواد"
 icon: 🥪
 desc: "وجبات سريعة في دمستان."
-title_en: "Aba Jawad Grills"
+title_en: "Baba Jawad Restaurant"
 desc_en: "Fast food in Dumistan."
 hours: "يومياً ٧ص - ١٢:٣٠ص"
 hours_en: "Daily 7am - 12:30am"

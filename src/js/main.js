@@ -351,6 +351,14 @@ function initThemeToggle() {
   }
   show(false);
   system.addEventListener?.("change", () => show(false));
+  // زر الرجوع يعيد الصفحة من ذاكرة المتصفح كما كانت: نطبّق ما اختاره الزائر بعدها
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    const pref = lsGet(KEY);
+    if (pref) root.dataset.theme = pref;
+    else root.removeAttribute("data-theme");
+    show(false);
+  });
 
   let busy = false;
   btn.addEventListener("click", () => {
@@ -488,7 +496,6 @@ function initNavToggle() {
   const nav = document.querySelector(".main-nav");
   if (!toggles.length || !nav) return;
   function setOpen(isOpen) {
-    sfx(isOpen ? "navOpen" : "navClose");
     nav.classList.toggle("open", isOpen);
     toggles.forEach((btn) => {
       btn.classList.toggle("open", isOpen);
@@ -499,14 +506,20 @@ function initNavToggle() {
   toggles.forEach((toggle) => {
     toggle.addEventListener("click", (e) => {
       const isOpen = !nav.classList.contains("open");
+      sfx(isOpen ? "navOpen" : "navClose");
       setOpen(isOpen);
       // من لوحة المفاتيح (detail = 0): القائمة قبل الزر في ترتيب الصفحة، فننقل التركيز لأول رابط فيها
       if (isOpen && e.detail === 0) [...nav.querySelectorAll("a")].find((a) => a.offsetParent)?.focus();
     });
   });
+  // الرجوع إلى صفحة غادرها الزائر من القائمة: تعود والقائمة مغلقة
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted && nav.classList.contains("open")) setOpen(false);
+  });
   // Escape يغلق القائمة كما يغلق نافذة المنيو وكشف «اختار لي»، ويعيد التركيز للزر
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+    sfx("navClose");
     setOpen(false);
     const visible = [...toggles].find((btn) => btn.offsetParent !== null) || toggles[0];
     visible.focus();
@@ -842,11 +855,14 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
   for (const word of words) {
     const test = line ? `${line} ${word}` : word;
     if (ctx.measureText(test).width > maxWidth && line) {
+      if (lines >= maxLines - 1) {
+        line += "…";
+        break;
+      }
       ctx.fillText(line, x, y);
       line = word;
       y += lineHeight;
       lines++;
-      if (lines >= maxLines - 1) break;
     } else {
       line = test;
     }
@@ -1038,7 +1054,7 @@ function buildActionsHtml(item) {
   const secondary = [];
   if (item.detailUrl) {
     const href = isEn && item.detailUrlEn ? item.detailUrlEn : item.detailUrl;
-    secondary.push(`<a class="btn secondary" href="${href}">${ICON_SVG["menu-book"]} ${t("read_details")}</a>`);
+    secondary.push(`<a class="btn secondary" href="/${isEn ? "en/" : ""}${href}">${ICON_SVG["menu-book"]} ${t("read_details")}</a>`);
   }
   if (hasStructuredMenu)
     secondary.push(`<button type="button" class="btn secondary menu-open-btn">${ICON_SVG["menu-book"]} ${t("link_menu")}</button>`);
@@ -1184,6 +1200,12 @@ function setFavBtn(favBtn, on) {
   favBtn.setAttribute("aria-pressed", String(on));
 }
 
+function syncFav(card) {
+  const ref = cardItems.get(card);
+  const btn = card.querySelector(".fav-btn");
+  if (ref && btn) setFavBtn(btn, isFavorite(ref[0], ref[1].id));
+}
+
 document.addEventListener("click", (e) => {
   const btn = e.target.closest?.("button, a.phone-copy-btn");
   const card = btn?.closest(".item-card");
@@ -1300,6 +1322,10 @@ function renderSection(section, typeFilter) {
     if (!card) cardCache.set(item, (card = buildItemCard(section, item, index)));
     return card;
   };
+  // البطاقات التي أخفاها فلتر ليست في الصفحة، فلا يصلها تحديث القلوب العام بعد زر الرجوع
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) [...cardCache.values(), ...distCache.values()].forEach(syncFav);
+  });
   // بطاقات الخادم (item-card.njk) هي نفس ما يبنيه buildItemCard، فتدخل المخزن كما هي.
   // مصدر اللحم وحده يُبنى هنا: عمر التحقق فيه («قبل أشهر») يُحسب بتاريخ اليوم لا تاريخ البناء
   const byKey = new Map(items.map((item) => [`${section}/${item.id}`, item]));
@@ -1373,6 +1399,7 @@ function renderSection(section, typeFilter) {
         filtersExpanded = !filtersExpanded;
         renderFilters();
         updateActiveChip();
+        filtersWrap.querySelector(".filter-toggle")?.focus({ preventScroll: true });
       });
       filtersWrap.appendChild(toggleChip);
     }
@@ -1879,7 +1906,11 @@ document.addEventListener(
   true
 );
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted) setTimeout(clearVtCard, 700);
+  if (!e.persisted) return;
+  setTimeout(clearVtCard, 700);
+  // المفضلة قد تكون تغيّرت في الصفحة التي رجع منها الزائر
+  if (window.PAGE?.favorites) return renderFavoritesPage();
+  document.querySelectorAll(".item-card").forEach(syncFav);
 });
 // صفحة «لا يوجد اتصال» تُعرض بعنوان الصفحة المطلوبة نفسه: حين يعود الاتصال نحمّلها فتظهر الصفحة الحقيقية
 window.addEventListener("online", () => document.querySelector("[data-offline]") && location.reload());

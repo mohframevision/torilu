@@ -1,8 +1,8 @@
 ---
-title: "مخبز و مطعم القاهرة"
+title: "مخبز ومطعم القاهرة"
 icon: 🍽️
 desc: "مطعم في العدلية."
-title_en: "Cairo restaurant"
+title_en: "Cairo Restaurant"
 desc_en: "A restaurant in Adliya."
 hours: "يومياً ٩ص - ٣ص"
 hours_en: "Daily 9am - 3am"

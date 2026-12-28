@@ -356,6 +356,7 @@
     }
   }
   paint();
+  window.addEventListener("pageshow", (e) => e.persisted && paint());
   btn.addEventListener("click", () => {
     const next = !enabled();
     try {

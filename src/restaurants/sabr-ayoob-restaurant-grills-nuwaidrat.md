@@ -1,5 +1,5 @@
 ---
-title: "مطعم و مشويات صبر ايوب"
+title: "مطعم ومشويات صبر ايوب"
 icon: 🍽️
 desc: "مطعم في النويدرات."
 title_en: "Sabr Ayoob Restaurant & Grills"

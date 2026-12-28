@@ -1,14 +1,14 @@
 ---
 title: "أوتو"
 icon: 🍽️
-desc: "مطعم في عالي."
+desc: "مطعم إيطالي في الجنبية."
 title_en: "Otto"
-desc_en: "A restaurant in A'ali."
+desc_en: "An Italian restaurant in Janabiyah."
 hours: "يومياً ١١:٣٠ص - ١١:٤٥م"
 hours_en: "Daily 11:30am - 11:45pm"
 categories:
   - إيطالي
-  - عالي
+  - الجنبية
 dateAdded: 2026-11-10
 coords: 26.1630044, 50.4731002
 links:

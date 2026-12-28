@@ -1,11 +1,11 @@
 ---
 title: "اورانجيري"
 icon: ☕
-desc: "كافيه في عالي."
-title_en: "Orengery Pasteries & Teahouse"
-desc_en: "A cafe in A'ali."
+desc: "كافيه في مجمع الليوان بالهملة."
+title_en: "The Orangery"
+desc_en: "A cafe in Al Liwan Mall, Hamala."
 categories:
-  - عالي
+  - الهملة
 dateAdded: 2026-11-10
 coords: 26.161654, 50.4698513
 links:

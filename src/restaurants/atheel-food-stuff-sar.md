@@ -3,7 +3,7 @@ title: "أثيل للمواد الغذائية"
 icon: 🍽️
 desc: "مطعم في سار."
 title_en: "Atheel Food Stuff"
-desc_en: "A restaurant in Sar."
+desc_en: "A restaurant in Saar."
 nameTranslated: true
 categories:
   - سار

@@ -1,5 +1,5 @@
 ---
-title: "مطعم ايست بارك"
+title: "مطعم إيست بارك"
 icon: 🍽️
 desc: "مطعم في السقية."
 title_en: "East Park Restaurant"

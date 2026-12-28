@@ -1,5 +1,5 @@
 ---
-title: "كفتيريا الوهــاج"
+title: "كفتيريا الوهاج"
 icon: 🥪
 desc: "وجبات سريعة في قلالي."
 title_en: "Al Wahaj Cafeteria"

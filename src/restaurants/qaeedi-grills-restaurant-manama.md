@@ -1,5 +1,5 @@
 ---
-title: "مطعم و مشويات قائدي ايراني"
+title: "مطعم ومشويات قائدي ايراني"
 icon: 🍽️
 desc: "مطعم في المنامة."
 title_en: "Qaeedi Grills & Restaurant"

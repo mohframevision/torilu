@@ -1,8 +1,8 @@
 ---
-title: "مطعم كوكيز العدليه"
+title: "مطعم كوكوز"
 icon: 🍽️
 desc: "مطعم في بوعشيرة."
-title_en: "Cocos"
+title_en: "Coco's"
 desc_en: "A restaurant in Bu Ashira."
 hours: "يومياً ١١ص - ١٢ص"
 hours_en: "Daily 11am - 12am"

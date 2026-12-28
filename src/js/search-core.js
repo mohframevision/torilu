@@ -584,7 +584,7 @@ const ToriluSearch = (() => {
   const OPEN = re("(?:ال)?(?:مفتوح|مفتوحه|فاتح|فاتحه)(?: (?:الان|الحين|حاليا|اللحين|دحين))?|open(?: now)?");
   const NEAR = re("(?:ال)?(?:قريب|قريبه|اقرب|جنبي|حولي)(?: (?:مني|لي|من هنا|علي))?|near(?:by|est)?(?: (?:me|to me))?|closest");
   const CHEAP = re("(?:ال)?(?:ارخص|رخيص|رخيصه)(?: شي)?|cheap(?:est)?");
-  const PRICE = re("(?:تحت|اقل من|ارخص من|ما يتعدي|حدود|ب|under|below|less than|max|<)\\s?(\\d+(?:\\.\\d+)?|دينارين|دينار|نص|نصف|ربع|one|two|three)(?:\\s?(دينار|دنانير|د\\.?ب|فلس|bd|bhd|dinars?|fils))?(?:\\s?(ونص|ونصف|وربع))?");
+  const PRICE = re("(?:تحت|ب?اقل من|ب?ارخص من|ما يتعدي|حدود|ب|under|below|less than|max|<)\\s?(?:(?:bd|bhd)\\s?)?(\\d+(?:\\.\\d+)?|دينارين|دينار|نص|نصف|ربع|one|two|three)(?:\\s?(دينار|دنانير|د\\.?ب|فلس|bd|bhd|dinars?|fils))?(?:\\s?(ونص|ونصف|وربع))?");
   const H24 = re("(?:(?:ال)?(?:مفتوح|مفتوحه|فاتح)\\s|open\\s)?24\\s?(?:ساعه|hours?|hrs?|h|/\\s?7)");
   function intent(raw) {
     let s = ` ${emoji(raw).slice(0, 100)} `
@@ -592,6 +592,7 @@ const ToriluSearch = (() => {
       .replace(/[أإآ]/g, "ا")
       .replace(/ة/g, "ه")
       .replace(/ى/g, "ي")
+      .replace(/ـ/g, "")
       .replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d))
       .replace(/[۰-۹]/g, (d) => FA_DIGITS.indexOf(d))
       .replace(/٫/g, ".")

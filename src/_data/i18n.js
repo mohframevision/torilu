@@ -3,13 +3,13 @@
 // بأي مكان بدل تكرار النص العربي أو الإنجليزي مباشرة.
 module.exports = {
   ar: {
-    skip_to_content: "تخطّي إلى المحتوى",
+    skip_to_content: "تخطَّ إلى المحتوى",
     nav_home: "الرئيسية",
     nav_favorites: "المفضلة",
     nav_picker: "اختار لي",
     nav_map: "الخريطة",
     nav_search: "بحث",
-    search_placeholder: "شاورما، كرك، كراج، قهوة مختصة…",
+    search_placeholder: "شاورما، كرك، غسيل سيارات، قهوة…",
     search_hint: "ابحث في الأماكن والمنيو والأسعار، بالعربية أو بالإنجليزية",
     search_aria: "ابحث في توريلو",
     search_submit: "ابحث",
@@ -212,7 +212,7 @@ module.exports = {
     nav_picker: "Pick for me",
     nav_map: "Map",
     nav_search: "Search",
-    search_placeholder: "Shawarma, karak, garage, specialty coffee…",
+    search_placeholder: "Shawarma, karak, car wash, coffee…",
     search_hint: "Search places, menus and prices, in Arabic or English",
     search_aria: "Search Torilu",
     search_submit: "Search",
