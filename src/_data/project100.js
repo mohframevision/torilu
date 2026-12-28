@@ -234,7 +234,7 @@ module.exports = {
     appsTitle: "التطبيقات",
     howTitle: "كيف يكبر المشروع",
     how: [
-      ["نصنع تطبيقاً واحداً", "واحد في كل مرة، حتى لا يبقى فيه خطأ نعرفه."],
+      ["نصنع تطبيقاً واحداً", "واحد في كل مرة. نصلح ما نقدر عليه، ونكتب ما بقي بصراحة."],
       ["نعلن عنه", "ونقول ما نفكر فيه للتطبيق القادم."],
       ["نسمع منك", "تكتب الإزعاج الذي تريد أن يختفي من يومك."],
       ["تصوّت، فنبدأ", "نعرض الأفكار التي نستطيع إكمالها، والأكثر أصواتاً هو التالي."],
@@ -269,7 +269,7 @@ module.exports = {
     appsTitle: "The apps",
     howTitle: "How the project grows",
     how: [
-      ["We make one app", "One at a time, until it has no mistake we know of."],
+      ["We make one app", "One at a time. We fix what we can and openly list what is left."],
       ["We announce it", "And say what we have in mind for the next one."],
       ["We listen", "You tell us which annoyance should leave your day."],
       ["You vote, we start", "We put up the ideas we can finish. The most voted one is next."],
