@@ -103,6 +103,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("cardFacts", (d) => require("./eleventy-app-data.js").cardFacts(d));
   // صفحة من مجموعة برابطها (العربي مكتوب أحياناً بلا ترميز) — الإنجليزية تقرا شارات صفحتها العربية منها
   eleventyConfig.addFilter("pageByUrl", (pages, url) => url && (pages || []).find((p) => decodeURI(p.url) === decodeURI(url)));
+  // «أماكن مشابهة» أسفل صفحة المكان — eleventy-similar.js
+  eleventyConfig.addFilter("similarPlaces", (all, url) => require("./eleventy-similar.js").similarPlaces(all, url));
   // «تجارب» للرئيسية، الأحدث زيارةً أولاً (src/experiences)
   eleventyConfig.addCollection("experiences", (api) =>
     api.getFilteredByGlob("src/experiences/*.md").sort((a, b) => new Date(b.data.visitDate) - new Date(a.data.visitDate))

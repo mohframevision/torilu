@@ -128,7 +128,9 @@
     st.setProperty("--dx", -w / 2 + "px");
     st.setProperty("--dy", dy + "px");
     sheet.style.setProperty("--fold-h", h + "px");
-    sheet.style.setProperty("--fold-vis", (stretched ? 2 * h : Math.min(2 * h, h * s + 2 * dy)) + "px");
+    // قد تكون المكبَّرة أطول من المفرودة (الجوال واللوحي): تُحجز كاملةً كي لا تغطي ما تحتها
+    const vis = h * s + 2 * dy;
+    sheet.style.setProperty("--fold-vis", (stretched ? Math.max(2 * h, vis) : vis) + "px");
     if (protoW && W !== protoW) paper.querySelectorAll(".np-face").forEach((f) => f.replaceWith(face()));
   }
   measure();

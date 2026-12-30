@@ -7307,6 +7307,28 @@ a.section-card:active {
   margin: 24px 0 12px;
   font-size: 1.15rem;
 }
+.similar ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(210px, 40%), 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.similar a {
+  display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.similar a:hover b {
+  text-decoration: underline;
+}
+.similar small {
+  display: block;
+  color: var(--color-text-muted);
+}
 
 /* الروابط كلها بسطر واحد بلا قص: «Project 100» كان يتلاشى في آخر القائمة الإنجليزية */
 @media (min-width: 1301px) {

@@ -112,4 +112,17 @@
    وزرّا التصحيح والإزالة هناك يحملان اسم المكان إلى نموذج التواصل #}
 <p class="np-note detail-report"><a class="report-link" href="{{ ('/en/business.html' if isEn else '/business.html') | url }}?place={{ title | urlencode }}&amp;section={{ sectionSlug }}#owners">{{ t.place_owner_link }}</a></p>
 </div>
+{%- set similar = collections.all | similarPlaces(langSwitchUrl if isEn else page.url) %}
+{%- if similar.length %}
+<nav class="more-pages similar" aria-labelledby="similar-h">
+  <h2 id="similar-h">{{ t.similar_places }}</h2>
+  <ul>
+  {%- for s in similar %}
+  {#- الصفحات الإنجليزية ليست في collections: رابطها واسمها من بيانات العربية -#}
+  {%- set sTags = [] %}{% for c in (s.data.categories or []).concat(s.data.categoriesCustom or []) %}{% set sTags = (sTags.push((tags_en[c] or c) if isEn else c), sTags) %}{% endfor %}
+    <li><a href="{{ (s.data.langSwitchUrl if isEn else s.url) | url }}">{% set stp = ((s.data.title_en or s.data.title) if isEn else s.data.title).split(" - ") %}<b><bdi>{{ stp[0] }}</bdi>{% if stp.length > 1 %}<span class="sr-only"> - </span><bdi class="t-branch">{{ stp.slice(1).join(" - ") }}</bdi>{% endif %}</b>{% if sTags.length %}<small>{{ sTags.slice(0, 2).join(", " if isEn else "، ") }}</small>{% endif %}</a></li>
+  {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
 </div>
